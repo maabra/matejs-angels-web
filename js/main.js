@@ -18,7 +18,7 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
   }
 
   if (hamburger && navLinks) {
-    const compact = window.matchMedia('(max-width: 1200px)');
+    const compact = window.matchMedia('(max-width: 1350px)');
     const links = [...navLinks.querySelectorAll('a')];
     hamburger.type = 'button';
     hamburger.setAttribute('aria-controls', navLinks.id);
@@ -78,7 +78,7 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
     });
     // Do not resurrect an open mobile menu after rotating or resizing the screen.
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1200) closeMenu();
+      if (window.innerWidth > 1350) closeMenu();
     }, { passive: true });
     compact.addEventListener('change', () => closeMenu());
     window.addEventListener('pageshow', () => closeMenu());
@@ -126,11 +126,14 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
 
 /* ---- ACTIVE NAV LINK ---- */
 (function () {
-  const path = window.location.pathname;
+  if (document.querySelector('.nav-links a.active')) return;
+  const path = window.location.pathname.replace(/\/+$/, '');
   document.querySelectorAll('.nav-links a').forEach(a => {
     const href = a.getAttribute('href');
-    if (href && path.endsWith(href.replace(/^.*\//, ''))) {
+    const slug = href ? href.replace(/^.*\//, '') : '';
+    if (slug && path.endsWith('/' + slug)) {
       a.classList.add('active');
+      a.setAttribute('aria-current', 'page');
     }
   });
 })();
@@ -262,6 +265,17 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
   if (lbNext)  lbNext.addEventListener('click',  () => navigate(1));
 
   lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+  let lbTouchStartX = null;
+  lb.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) lbTouchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (lbTouchStartX === null || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - lbTouchStartX;
+    lbTouchStartX = null;
+    if (Math.abs(dx) > 45) navigate(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
   document.addEventListener('keydown', e => {
     if (!lb.classList.contains('active')) return;
@@ -433,14 +447,16 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
 /* ---- BACK TO TOP ---- */
 (function () {
   const btn = document.createElement('button');
+  btn.type = 'button';
   btn.className = 'back-to-top';
   btn.setAttribute('aria-label', siteLabel('Povratak na vrh', 'Back to top'));
-  btn.innerHTML = '&#8593;';
+  btn.textContent = siteLabel('Vrh', 'Top');
   document.body.appendChild(btn);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   window.addEventListener('scroll', () => {
     btn.classList.toggle('visible', window.scrollY > 500);
   }, { passive: true });
-  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' }));
 })();
 
 /* ---- KONAMI CODE: SECRET ZYWOO EASTER EGG ---- */
@@ -609,7 +625,7 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
   const privacyUrl = document.querySelector('.footer-bottom a')?.getAttribute('href') || (siteIsCroatian ? '/hr/privatnost' : '/en/privacy');
   const text = siteIsCroatian ? {
     title: 'Postavke privatnosti',
-    intro: 'Koristimo samo nužnu pohranu za pamćenje vaših odabira. Uz vašu suglasnost možemo učitati brojač posjeta Flag Counter (analitika) te Google karte, Google Fonts i YouTube videozapise (vanjski sadržaj).',
+    intro: 'Neobavezna analitika i vanjski sadržaji učitavaju se samo uz vašu suglasnost.',
     privacy: 'Politika privatnosti',
     accept: 'Prihvati sve',
     reject: 'Odbij neobavezno',
@@ -626,7 +642,7 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
     saved: 'Postavke privatnosti su spremljene.'
   } : {
     title: 'Privacy preferences',
-    intro: 'We use only essential browser storage to remember your choices. With your permission, we may load the Flag Counter visitor counter (analytics) and Google Maps, Google Fonts and YouTube videos (external content).',
+    intro: 'Optional analytics and external content load only with your permission.',
     privacy: 'Privacy policy',
     accept: 'Accept all',
     reject: 'Reject optional',
@@ -845,7 +861,7 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
     panel.hidden = !visible;
     if (visible && !panel.open) {
       returnFocus = document.activeElement;
-      panel.showModal();
+      panel.show();
       panel.focus({ preventScroll: true });
     } else if (!visible && panel.open) {
       panel.close();
@@ -929,7 +945,7 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
   mediaToggle.type = 'checkbox';
   mediaToggle.checked = consent.media;
   mediaLabel.append(mediaToggle, document.createTextNode(text.media));
-  settings.append(analyticsLabel, mediaLabel, makeButton(
+  settings.append(languageSwitch, analyticsLabel, mediaLabel, makeButton(
     text.save,
     () => setChoice({ analytics: analyticsToggle.checked, media: mediaToggle.checked }),
     'btn btn-primary btn-sm'
@@ -942,7 +958,7 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
       if (!settings.hidden) analyticsToggle.focus();
     }, 'btn btn-outline btn-sm')
   );
-  panel.append(languageSwitch, title, intro, privacyLink, actions, settings, status);
+  panel.append(title, intro, privacyLink, actions, settings, status);
   document.body.appendChild(panel);
 
   const footerBottom = document.querySelector('.footer-bottom');
@@ -1009,6 +1025,7 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
   }
   const clipSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   document.querySelectorAll('a[href^="mailto:"]:not(.contact-email)').forEach(a => {
+    if (!a.textContent.includes('@')) return;
     const email = a.href.replace('mailto:', '').split('?')[0];
     const btn = document.createElement('button');
     btn.className = 'copy-email-btn';

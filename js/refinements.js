@@ -56,8 +56,10 @@
   }
   document.querySelectorAll('.home-carousel').forEach((carousel, position) => {
     const slides = [...carousel.querySelectorAll('.home-carousel-slides img')];
+    const dots = [...carousel.querySelectorAll('[data-slide-to]')];
     const count = carousel.querySelector('.home-carousel-count');
     const toggle = carousel.querySelector('[data-carousel-pause]');
+    const stage = carousel.querySelector('.home-carousel-slides');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let index = 0;
     let paused = motion.matches;
@@ -66,6 +68,12 @@
     let firstSwap = true;
     const firstDelay = position === 0 ? 2000 : 3000;
     const interval = position === 0 ? 5500 : 7200;
+    const syncDots = () => {
+      dots.forEach((dot, dotIndex) => {
+        if (dotIndex === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
     const show = (next, direction = 1) => {
       if (transitioning) return;
       const target = (next + slides.length) % slides.length;
@@ -77,7 +85,8 @@
       incoming.hidden = false;
       outgoing.setAttribute('aria-hidden', 'true');
       incoming.removeAttribute('aria-hidden');
-      count.textContent = `${index + 1} / ${slides.length}`;
+      if (count) count.textContent = `${index + 1} / ${slides.length}`;
+      syncDots();
       if (motion.matches) {
         outgoing.hidden = true;
         return;
@@ -95,25 +104,46 @@
     };
     const sync = () => {
       clearTimeout(timer);
-      toggle.setAttribute('aria-label', paused ? toggle.dataset.play : toggle.dataset.pause);
-      toggle.textContent = paused ? '▶' : 'Ⅱ';
+      if (toggle) {
+        toggle.setAttribute('aria-label', paused ? toggle.dataset.play : toggle.dataset.pause);
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.textContent = paused
+          ? (toggle.dataset.playLabel || siteLabel('Pokreni', 'Play'))
+          : (toggle.dataset.pauseLabel || siteLabel('Pauza', 'Pause'));
+      }
       if (!paused && !document.hidden && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
         timer = setTimeout(() => {
-          show(index + 1);
+          show(index + 1, 1);
           sync();
         }, firstSwap ? firstDelay : interval);
       }
     };
-    carousel.querySelectorAll('[data-slide]').forEach(button => button.addEventListener('click', () => {
-      const direction = Number(button.dataset.slide);
-      show(index + direction, direction);
+    dots.forEach(dot => dot.addEventListener('click', () => {
+      const target = Number(dot.dataset.slideTo);
+      show(target, target >= index ? 1 : -1);
       sync();
     }));
-    toggle.addEventListener('click', () => { paused = !paused; sync(); });
+    if (stage) {
+      let touchStartX = null;
+      stage.addEventListener('touchstart', event => {
+        if (event.touches.length === 1) touchStartX = event.touches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener('touchend', event => {
+        if (touchStartX === null || !event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 40) {
+          show(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+          sync();
+        }
+      }, { passive: true });
+    }
+    if (toggle) toggle.addEventListener('click', () => { paused = !paused; sync(); });
     ['mouseenter', 'mouseleave', 'focusin'].forEach(event => carousel.addEventListener(event, sync));
     carousel.addEventListener('focusout', () => setTimeout(sync, 0));
     document.addEventListener('visibilitychange', sync);
     motion.addEventListener('change', () => { paused = motion.matches; sync(); });
+    syncDots();
     sync();
   });
 })();

@@ -63,6 +63,8 @@ Publishing in this workflow is GitHub-only; no external hosting upload is perfor
 
 The build regenerates `sitemap.xml` from the same route definitions used for
 canonical tags. The Croatian About page and English homepage are included.
+`llms.txt` at the site root summarizes the bilingual site and links to its
+canonical landing pages.
 The historical `hr/blog` alias points canonically to `hr/vijesti` and is excluded.
 Both language versions remain separate canonical pages with reciprocal hreflang.
 

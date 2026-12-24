@@ -48,6 +48,9 @@ def run(update=False,screenshots_only=False,visual_only=False,mount=''):
                         page.add_style_tag(content='*,*::before,*::after{animation:none!important;transition:none!important}[data-anim]{opacity:1!important;transform:none!important}.bg-kennel-pattern{background-position:0 0!important}')
                         page.locator('img[loading="lazy"]').evaluate_all("els=>els.forEach(e=>e.loading='eager')")
                         page.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))")
+                        if route['path']=='index.html':
+                            assert 'home-logo-' in page.locator('.hero-logo').evaluate('e=>e.currentSrc'),('homepage logo not optimized',width)
+                            assert page.locator('.home-photo').evaluate('e=>e.currentSrc').endswith('home-pack.webp'),('homepage photo not optimized',width)
                         name=f'{shots[route["path"]]}-{width}.png';out=artifacts/name;baseline=baselines/name
                         page.screenshot(path=str(out),full_page=True)
                         if update:baseline.write_bytes(out.read_bytes())
@@ -75,8 +78,19 @@ def run(update=False,screenshots_only=False,visual_only=False,mount=''):
             page.goto(base+'/en/about',wait_until='load');page.locator('.lang-switch a[lang=hr]').click();assert page.url.endswith('/hr/o-nama')
             fresh=browser.new_page()
             fresh.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).netloc==urlsplit(base).netloc else r.abort())
+            for width,height in [(320,667),(390,667),(390,844),(1440,900)]:
+                fresh.set_viewport_size(dict(width=width,height=height))
+                for home in ['/', '/en/']:
+                    fresh.goto(base+home,wait_until='load')
+                    expect(fresh.locator('.privacy-consent')).to_be_visible()
+                    expect(fresh.locator('.home-paths a').first).to_be_visible()
+                    assert fresh.evaluate("() => !document.querySelector('.privacy-consent').matches(':modal')")
+                    assert fresh.evaluate("() => { const cta=document.querySelector('.home-paths a:first-child').getBoundingClientRect(); const banner=document.querySelector('.privacy-consent').getBoundingClientRect(); return cta.top>=0 && cta.bottom<=innerHeight && (cta.bottom<=banner.top || cta.top>=banner.bottom); }"),('homepage CTA obscured',width,home)
+                    if width<=520:
+                        assert fresh.locator('.privacy-consent-actions .btn').evaluate_all("buttons=>buttons.every(button=>{const box=button.getBoundingClientRect();return box.height>=44 && button.scrollWidth<=button.clientWidth+1})"),('consent button tap target or text overflow',width,home)
             fresh.goto(base+'/en/contact',wait_until='load')
             expect(fresh.locator('.privacy-consent')).to_be_visible()
+            fresh.locator('.privacy-consent-actions button').nth(2).click()
             fresh.locator('.privacy-language-option[lang=hr]').click()
             expect(fresh).to_have_url(base+'/hr/kontakt')
             expect(fresh.locator('.privacy-consent > a')).to_have_attribute('href',re.compile('privatnost$'))

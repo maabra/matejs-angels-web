@@ -21,7 +21,8 @@ function page(saved, blocked = false) {
     hasAttribute(k) { return k === 'src' ? !!this.src : k in this.attrs; }
     addEventListener(k, fn) { this.events[k] = fn; }
     focus() { document.activeElement = this; }
-    showModal() { this.open = true; }
+    show() { this.open = true; this.modal = false; }
+    showModal() { this.open = true; this.modal = true; }
     close() { this.open = false; }
     get isConnected() { return !!this.parentElement; }
     querySelectorAll(selector) {
@@ -55,7 +56,7 @@ function page(saved, blocked = false) {
 }
 
 test('fresh visit and rejection keep third-party services blocked', () => {
-  const p = page(); assert.equal(p.loaded(), false); assert.equal(p.frame.src, undefined); assert.equal(p.map.querySelector('iframe'), null);
+  const p = page(); assert.equal(p.loaded(), false); assert.equal(p.root.querySelector('.privacy-consent').modal, false); assert.equal(p.frame.src, undefined); assert.equal(p.map.querySelector('iframe'), null);
   p.click('Reject optional'); assert.equal(p.loaded(), false); assert.equal(JSON.parse(p.data.get(key)).media, false);
 });
 test('accept and withdraw remove third-party content', () => {

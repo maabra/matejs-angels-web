@@ -41,7 +41,7 @@ def build(check=False):
         prefix = 'hr/' if lang == 'hr' else 'en/'
         def link(target): return html.escape(relative(path, target), quote=True)
         nav = []
-        for key in ['about', 'dogs', 'litters', 'gallery', 'news', 'care', 'contact']:
+        for key in ['about', 'dogs', 'litters', 'gallery', 'news', 'care', 'faq', 'contact']:
             target = prefix + c['routes'][key] + '.html'
             active = ' class="active" aria-current="page"' if path == target else ''
             nav.append(f'<li><a href="{link(target)}"{active}>{c[key]}</a></li>')
@@ -50,7 +50,7 @@ def build(check=False):
             'kennel': c['kennel'], 'nav_links': '\n'.join(nav), 'menu': c['menu'],
             'language_links': ''.join(f'<a href="{link(path if code == lang else page["pair"])}" lang="{code}" hreflang="{code}"' + (' class="active" aria-current="page"' if code == lang else '') + f'>{code.upper()}</a>' for code in ['en','hr']),
             'pages': c['pages'], 'more': c['more'], 'contact': c['contact'], 'footer_intro': c['footer_intro'],
-            'footer_pages': ''.join(f'<li><a href="{link(prefix+c["routes"][key]+".html")}">{c[key]}</a></li>' for key in ['about','dogs','litters','gallery']),
+            'footer_pages': ''.join(f'<li><a href="{link(prefix+c["routes"][key]+".html")}">{c[key]}</a></li>' for key in ['about','dogs','litters','gallery','contact']),
             'footer_more': ''.join(f'<li><a href="{link(prefix+c["routes"][key]+".html")}">{c[key]}</a></li>' for key in ['news','history','care','faq']) + f'<li><a href="{link(page["pair"])}" lang="{other}">{strings[other]["language"]}</a></li>',
             'privacy': c['privacy'], 'privacy_url': link(prefix+c['routes']['privacy']+'.html'),
             'copyright': c['copyright'], 'made': c['made'], 'counter': c['counter'], 'country': c['country'],
@@ -89,10 +89,15 @@ def build(check=False):
             brand = 'facebook' if 'facebook.com/' in href[1] else 'whatsapp' if href[1].startswith('https://wa.me/') else None
             if not brand: return match[0]
             class_name = brand + '-link'
-            if 'class="' in attrs:
-                attrs = re.sub(r'class="([^"]*)"',lambda m:'class="'+m[1]+' '+class_name+'"',attrs,count=1)
+            class_match = re.search(r'\bclass="([^"]*)"', attrs)
+            if class_match:
+                if class_name not in class_match[1].split():
+                    attrs = re.sub(r'class="([^"]*)"',lambda m:'class="'+m[1]+' '+class_name+'"',attrs,count=1)
             else: attrs += ' class="'+class_name+'"'
-            return '<a'+attrs+'><span class="'+brand+'-icon" aria-hidden="true"></span>'+body+'</a>'
+            icon = '<span class="'+brand+'-icon" aria-hidden="true"></span>'
+            if not re.search(r'class="[^"]*\b'+re.escape(brand+'-icon')+r'\b[^"]*"',body):
+                body = icon + body
+            return '<a'+attrs+'>'+body+'</a>'
         source = re.sub(r'<a(\s[^>]*?)>(.*?)</a>',social_link,source,flags=re.S)
         # Keep canonical and language alternates paired with the actual generated route.
         canonical = 'https://matejsangels.com/' + url_for(page.get('canonical_path',path))
@@ -143,6 +148,20 @@ def build(check=False):
         for asset in ['css/style.css','css/editorial.css','js/main.js','js/refinements.js']:
             version = hashlib.sha256((ROOT/asset).read_bytes()).hexdigest()[:12]
             source = re.sub(r'('+re.escape(asset)+r'\?v=)[a-z0-9]+',lambda m:m[1]+version,source)
+        source = re.sub(r'(<script\b[^>]*src="[^"]*js/main\.js\?v=[a-z0-9]+"(?![^>]*\bdefer\b))([^>]*>)', r'\1 defer\2', source)
+        def button_attrs(m):
+            attrs = m[1]
+            if not re.search(r'\btype=', attrs):
+                attrs += ' type="button"'
+            if not re.search(r'\baria-label=', attrs):
+                if 'id="lb-close"' in attrs:
+                    attrs += ' aria-label="' + ('Zatvori' if lang == 'hr' else 'Close') + '"'
+                elif 'id="lb-prev"' in attrs:
+                    attrs += ' aria-label="' + ('Prethodna fotografija' if lang == 'hr' else 'Previous photo') + '"'
+                elif 'id="lb-next"' in attrs:
+                    attrs += ' aria-label="' + ('Sljedeća fotografija' if lang == 'hr' else 'Next photo') + '"'
+            return '<button' + attrs + '>'
+        source = re.sub(r'<button\b([^>]*)>', button_attrs, source)
         if 'js/refinements.js' not in source:
             asset = posixpath.relpath('js/refinements.js',posixpath.dirname(path) or '.')
             version = hashlib.sha256((ROOT/'js/refinements.js').read_bytes()).hexdigest()[:12]

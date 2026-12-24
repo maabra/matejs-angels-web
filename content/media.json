@@ -4903,6 +4903,258 @@
       }
     ]
   },
+  "images/litters/h/05-12-2026/heidi1.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/aee1d0c59cd06320-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/aee1d0c59cd06320-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/aee1d0c59cd06320-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/heidi2.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/df18e6e0eba31bef-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/df18e6e0eba31bef-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/df18e6e0eba31bef-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/heidi3.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/7f7e0a38e6cdc524-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/7f7e0a38e6cdc524-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/7f7e0a38e6cdc524-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/heidi4.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/b6edd158bf8a1f0d-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/b6edd158bf8a1f0d-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/b6edd158bf8a1f0d-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/honey1.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/a3681fc0142c8c25-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/a3681fc0142c8c25-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/a3681fc0142c8c25-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/honey2.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/9abedd32c7688865-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/9abedd32c7688865-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/9abedd32c7688865-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/honey3.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/60689ac87f61a091-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/60689ac87f61a091-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/60689ac87f61a091-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/honey4.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/3e28fbcd43d477f5-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/3e28fbcd43d477f5-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/3e28fbcd43d477f5-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/hope1.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/370107add7ae4719-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/370107add7ae4719-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/370107add7ae4719-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/hope2.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/62a0dcbac1c3753b-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/62a0dcbac1c3753b-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/62a0dcbac1c3753b-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/hope3.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/90515542b147add0-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/90515542b147add0-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/90515542b147add0-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/hope4.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/37c4d9d1cc8c7836-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/37c4d9d1cc8c7836-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/37c4d9d1cc8c7836-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/svi1.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/4909eb099e1c1b8c-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/4909eb099e1c1b8c-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/4909eb099e1c1b8c-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "images/litters/h/05-12-2026/svi2.jpg": {
+    "width": 2304,
+    "height": 1728,
+    "variants": [
+      {
+        "path": "images/responsive/3789c131f67d0557-480.webp",
+        "width": 480
+      },
+      {
+        "path": "images/responsive/3789c131f67d0557-960.webp",
+        "width": 960
+      },
+      {
+        "path": "images/responsive/3789c131f67d0557-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
   "images/litters/h/20-10-2026/svi.jpg": {
     "width": 2304,
     "height": 1728,
