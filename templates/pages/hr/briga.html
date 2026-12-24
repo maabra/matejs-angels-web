@@ -639,37 +639,64 @@
     var lbList = document.getElementById('care-lb-list');
     var lbClose = document.getElementById('care-lb-close');
     var figEls = [];
+    var built = false;
+    var returnFocus = null;
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function buildList(activeIndex) {
+      if (built) return;
+      built = true;
+      imgs.forEach(function (img, idx) {
+        var fig = document.createElement('figure');
+        fig.className = 'care-lb-item';
+        var clone = document.createElement('img');
+        clone.loading = idx === activeIndex ? 'eager' : 'lazy';
+        clone.decoding = 'async';
+        clone.src = img.currentSrc || img.src;
+        clone.alt = img.alt;
+        fig.appendChild(clone);
+        var srcFig = img.closest('figure');
+        var cap = srcFig && srcFig.querySelector('figcaption');
+        if (cap && cap.textContent.trim()) {
+          var c = document.createElement('figcaption');
+          c.textContent = cap.textContent.trim();
+          fig.appendChild(c);
+        }
+        lbList.appendChild(fig);
+        figEls.push(fig);
+      });
+    }
+
+    function openAt(i, trigger) {
+      returnFocus = trigger || document.activeElement;
+      buildList(i);
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lb.scrollTop = 0;
+      if (lbClose) lbClose.focus({ preventScroll: true });
+      setTimeout(function () {
+        if (figEls[i]) figEls[i].scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      }, 60);
+    }
 
     imgs.forEach(function (img, i) {
-      var fig = document.createElement('figure');
-      fig.className = 'care-lb-item';
-      var clone = document.createElement('img');
-      clone.src = img.src;
-      clone.alt = img.alt;
-      fig.appendChild(clone);
-      var srcFig = img.closest('figure');
-      var cap = srcFig && srcFig.querySelector('figcaption');
-      if (cap && cap.textContent.trim()) {
-        var c = document.createElement('figcaption');
-        c.textContent = cap.textContent.trim();
-        fig.appendChild(c);
-      }
-      lbList.appendChild(fig);
-      figEls.push(fig);
-
-      img.addEventListener('click', function () {
-        lb.classList.add('open');
-        document.body.style.overflow = 'hidden';
-        lb.scrollTop = 0;
-        setTimeout(function () {
-          figEls[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 60);
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Povećaj fotografiju: ' + (img.alt || 'fotografija njege'));
+      img.addEventListener('click', function () { openAt(i, img); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openAt(i, img);
+        }
       });
     });
 
     function close() {
+      if (!lb.classList.contains('open')) return;
       lb.classList.remove('open');
       document.body.style.overflow = '';
+      if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
     }
     lbClose.addEventListener('click', close);
     lb.addEventListener('click', function (e) { if (e.target === lb) close(); });

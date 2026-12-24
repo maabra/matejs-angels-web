@@ -206,7 +206,7 @@
   <meta name="twitter:description" content="Potpuni vodič za brigu o Pomerancima i Cavalier King Charles španjelima: njega, prehrana, zdravlje, vježbanje i više od uzgajivačnice Matej's Angels.">
   <meta name="twitter:image" content="https://matejsangels.com/images/index/logo%20transparent2.png">
   <script type="application/ld+json" id="site-seo">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://matejsangels.com/#organization", "name": "Matej’s Angels", "url": "https://matejsangels.com/", "logo": "https://matejsangels.com/images/index/logotransparent.png", "email": "sanjaimatej@gmail.com", "telephone": "+385955152150", "address": {"@type": "PostalAddress", "streetAddress": "Selo Varoš 70 D", "addressLocality": "Premantura", "postalCode": "52100", "addressCountry": "HR"}, "sameAs": ["https://www.facebook.com/matejsangels/"]}, {"@type": "WebSite", "@id": "https://matejsangels.com/#website", "url": "https://matejsangels.com/", "name": "Matej’s Angels", "inLanguage": ["en", "hr"], "publisher": {"@id": "https://matejsangels.com/#organization"}}, {"@type": "WebPage", "@id": "https://matejsangels.com/hr/briga#webpage", "url": "https://matejsangels.com/hr/briga", "name": "Briga o psu - Uzgajivačnica Matej's Angels", "description": "Potpuni vodič za brigu o Pomerancima i Cavalier King Charles španjelima: njega, prehrana, zdravlje, vježbanje i više od uzgajivačnice Matej's Angels.", "inLanguage": "hr", "isPartOf": {"@id": "https://matejsangels.com/#website"}}]}</script>
-<link rel="stylesheet" href="../css/editorial.css?v=16689049cd06">
+<link rel="stylesheet" href="../css/editorial.css?v=81ee28468ef7">
 </head>
 <body>
 
@@ -668,7 +668,7 @@
     <div id="care-lb-list"></div>
   </div>
 
-  <script src="../js/main.js?v=cd0ed887bf1e" defer></script>
+  <script src="../js/main.js?v=301f0b2adada" defer></script>
   <script>
   (function () {
     var imgs = Array.from(document.querySelectorAll('.section img, .section-mid img'));
@@ -677,37 +677,64 @@
     var lbList = document.getElementById('care-lb-list');
     var lbClose = document.getElementById('care-lb-close');
     var figEls = [];
+    var built = false;
+    var returnFocus = null;
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function buildList(activeIndex) {
+      if (built) return;
+      built = true;
+      imgs.forEach(function (img, idx) {
+        var fig = document.createElement('figure');
+        fig.className = 'care-lb-item';
+        var clone = document.createElement('img');
+        clone.loading = idx === activeIndex ? 'eager' : 'lazy';
+        clone.decoding = 'async';
+        clone.src = img.currentSrc || img.src;
+        clone.alt = img.alt;
+        fig.appendChild(clone);
+        var srcFig = img.closest('figure');
+        var cap = srcFig && srcFig.querySelector('figcaption');
+        if (cap && cap.textContent.trim()) {
+          var c = document.createElement('figcaption');
+          c.textContent = cap.textContent.trim();
+          fig.appendChild(c);
+        }
+        lbList.appendChild(fig);
+        figEls.push(fig);
+      });
+    }
+
+    function openAt(i, trigger) {
+      returnFocus = trigger || document.activeElement;
+      buildList(i);
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lb.scrollTop = 0;
+      if (lbClose) lbClose.focus({ preventScroll: true });
+      setTimeout(function () {
+        if (figEls[i]) figEls[i].scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      }, 60);
+    }
 
     imgs.forEach(function (img, i) {
-      var fig = document.createElement('figure');
-      fig.className = 'care-lb-item';
-      var clone = document.createElement('img');
-      clone.src = img.src;
-      clone.alt = img.alt;
-      fig.appendChild(clone);
-      var srcFig = img.closest('figure');
-      var cap = srcFig && srcFig.querySelector('figcaption');
-      if (cap && cap.textContent.trim()) {
-        var c = document.createElement('figcaption');
-        c.textContent = cap.textContent.trim();
-        fig.appendChild(c);
-      }
-      lbList.appendChild(fig);
-      figEls.push(fig);
-
-      img.addEventListener('click', function () {
-        lb.classList.add('open');
-        document.body.style.overflow = 'hidden';
-        lb.scrollTop = 0;
-        setTimeout(function () {
-          figEls[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 60);
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Povećaj fotografiju: ' + (img.alt || 'fotografija njege'));
+      img.addEventListener('click', function () { openAt(i, img); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openAt(i, img);
+        }
       });
     });
 
     function close() {
+      if (!lb.classList.contains('open')) return;
       lb.classList.remove('open');
       document.body.style.overflow = '';
+      if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
     }
     lbClose.addEventListener('click', close);
     lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
@@ -716,6 +743,6 @@
     });
   })();
   </script>
-<script src="../js/refinements.js?v=9c587956f1e1" defer></script>
+<script src="../js/refinements.js?v=954fabcfd5d0" defer></script>
 </body>
 </html>

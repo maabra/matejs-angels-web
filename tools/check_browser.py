@@ -65,6 +65,37 @@ def run(update=False,screenshots_only=False,visual_only=False,mount=''):
                                     diff.save(artifacts/('diff-'+name));raise AssertionError(('visual change requires review',name))
             page.goto(base+'/en/dogs/archie',wait_until='load')
             tab=page.locator('.tab-btn').first;tab.focus();page.keyboard.press('ArrowRight');expect(page.locator('.tab-btn').nth(1)).to_have_attribute('aria-selected','true')
+            # Homepage carousel UX: rapid dot clicks, pointer swipe (without accidental navigation), and pause toggle.
+            page.set_viewport_size(dict(width=1440,height=900))
+            page.goto(base+'/',wait_until='load')
+            carousel=page.locator('.home-carousel').first
+            carousel.locator('[data-slide-to="1"]').click()
+            expect(carousel.locator('.home-carousel-count')).to_have_text('2 / 3')
+            carousel.locator('[data-slide-to="2"]').click()
+            expect(carousel.locator('.home-carousel-count')).to_have_text('3 / 3')
+            pause_btn=carousel.locator('[data-carousel-pause]')
+            pause_btn.click();expect(pause_btn).to_have_attribute('aria-pressed','true')
+            stage_box=carousel.locator('.home-carousel-slides').bounding_box()
+            assert stage_box
+            cy=stage_box['y']+stage_box['height']/2
+            page.mouse.move(stage_box['x']+stage_box['width']*0.75,cy)
+            page.mouse.down()
+            page.mouse.move(stage_box['x']+stage_box['width']*0.25,cy,steps=8)
+            page.mouse.up()
+            expect(carousel.locator('.home-carousel-count')).to_have_text('1 / 3')
+            assert page.url.rstrip('/')==base.rstrip('/'),('swiping carousel accidentally navigated away',page.url)
+            # 1280px laptop viewport hamburger menu must open and close cleanly.
+            page.set_viewport_size(dict(width=1280,height=800))
+            page.goto(base+'/en/about',wait_until='load')
+            burger=page.locator('#hamburger');expect(burger).to_be_visible()
+            burger.click();expect(burger).to_have_attribute('aria-expanded','true');expect(page.locator('#nav-links')).to_have_class(re.compile(r'\bopen\b'))
+            page.keyboard.press('Escape');expect(burger).to_have_attribute('aria-expanded','false')
+            # FAQ accordion accessibility and toggle.
+            page.goto(base+'/en/faq',wait_until='load')
+            faq_q=page.locator('.faq-q').first;faq_q.click();expect(faq_q).to_have_attribute('aria-expanded','true')
+            assert faq_q.get_attribute('aria-controls')
+            faq_q.click();expect(faq_q).to_have_attribute('aria-expanded','false')
+            page.set_viewport_size(dict(width=1440,height=900))
             page.goto(base+'/en/contact',wait_until='load');form=page.locator('#email-composer');form.locator('button[type=submit]').click();assert form.locator('[name=name]').evaluate('e=>!e.validity.valid')
             for field,value in dict(name='Browser check',email='check@example.test',subject='Test draft',message='A locally prepared test draft.').items():form.locator('[name='+field+']').fill(value)
             page.evaluate("() => { navigator.clipboard.writeText=()=>Promise.reject(new Error('Clipboard unavailable')); }")

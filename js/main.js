@@ -168,19 +168,33 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
   const viewerMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let slideDirection = 0;
   let leavingAnimation;
+  let loadToken = 0;
 
-  lbImg.addEventListener('load', () => {
-    if (!lb.classList.contains('active')) return;
+  lbImg.draggable = false;
+
+  function revealImage(token) {
+    if (token !== loadToken || !lb.classList.contains('active')) return;
     lbImg.style.visibility = '';
+    lbImg.style.transform = '';
+    lbImg.style.opacity = '';
     status.textContent = '';
     lb.removeAttribute('aria-busy');
     if (!viewerMotion.matches) {
       lbImg.animate([
-        { opacity: 0, transform: `translateX(${-slideDirection * 40}px) scale(.985)` },
+        { opacity: 0, transform: `translateX(${slideDirection * 40}px) scale(.985)` },
         { opacity: 1, transform: 'translateX(0) scale(1)' }
-      ], { duration: 300, easing: 'cubic-bezier(.22,.68,.2,1)' });
+      ], { duration: 260, easing: 'cubic-bezier(.22,.68,.2,1)' });
     }
-  });
+  }
+
+  function preloadNeighbor(targetIndex) {
+    const neighbor = items[targetIndex];
+    if (!neighbor || !neighbor.src) return;
+    const pre = new Image();
+    pre.src = neighbor.src;
+  }
+
+  lbImg.addEventListener('load', () => revealImage(loadToken));
   lbImg.addEventListener('error', () => {
     if (!lb.classList.contains('active')) return;
     lbImg.style.visibility = 'hidden';
@@ -188,8 +202,17 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
     lb.removeAttribute('aria-busy');
   });
 
+  function formatCaption(item, idx) {
+    const counter = items.length > 1 ? `${idx + 1} / ${items.length}` : '';
+    const raw = (item.caption || '').trim();
+    const isJustNumber = raw === String(idx + 1) || /^\d+$/.test(raw);
+    if (!raw || isJustNumber) return counter || item.alt || '';
+    return counter ? `${raw} · ${counter}` : raw;
+  }
+
   function open(index, direction = 0) {
     if (!items[index]) return;
+    const token = ++loadToken;
     lbImg.getAnimations().forEach(animation => animation.cancel());
     leavingAnimation = null;
     slideDirection = direction;
@@ -200,42 +223,67 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
     current = index;
     const item = items[current];
     lbImg.style.visibility = 'hidden';
+    lbImg.style.transform = '';
+    lbImg.style.opacity = '';
     status.textContent = siteLabel('Učitavanje fotografije…', 'Loading photo…');
     lb.setAttribute('aria-busy', 'true');
-    lbImg.src = item.src;
     lbImg.alt = item.alt || '';
-    if (lbCaption) lbCaption.textContent = item.caption || item.alt || '';
+    if (lbCaption) lbCaption.textContent = formatCaption(item, current);
     lb.classList.add('active');
     document.body.style.overflow = 'hidden';
     if (!lb.contains(document.activeElement) && lbClose) lbClose.focus();
+    const sameSrc = lbImg.getAttribute('src') === item.src;
+    if (sameSrc && lbImg.complete && lbImg.naturalWidth > 0) {
+      revealImage(token);
+    } else {
+      lbImg.src = item.src;
+      if (lbImg.complete && lbImg.naturalWidth > 0) revealImage(token);
+    }
+    if (items.length > 1) {
+      preloadNeighbor((current + 1) % items.length);
+      preloadNeighbor((current - 1 + items.length) % items.length);
+    }
   }
 
   function close() {
     if (!lb.classList.contains('active')) return;
+    loadToken++;
     lbImg.getAnimations().forEach(animation => animation.cancel());
     leavingAnimation = null;
     lb.classList.remove('active');
     document.body.style.overflow = previousOverflow;
     lbImg.removeAttribute('src');
+    lbImg.style.transform = '';
+    lbImg.style.opacity = '';
     lb.removeAttribute('aria-busy');
     status.textContent = '';
     if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
   }
 
   function navigate(dir) {
-    if (!items.length || !lb.classList.contains('active')) return;
-    if (leavingAnimation) return;
+    if (items.length < 2 || !lb.classList.contains('active')) return;
     const target = (current + dir + items.length) % items.length;
+    if (leavingAnimation) {
+      leavingAnimation.cancel();
+      leavingAnimation = null;
+      open(target, dir);
+      return;
+    }
     if (viewerMotion.matches || lbImg.style.visibility === 'hidden') {
       open(target, dir);
       return;
     }
     lbImg.getAnimations().forEach(animation => animation.cancel());
-    leavingAnimation = lbImg.animate([
+    const anim = lbImg.animate([
       { opacity: 1, transform: 'translateX(0)' },
-      { opacity: 0, transform: `translateX(${dir * 40}px)` }
-    ], { duration: 160, easing: 'ease-in', fill: 'forwards' });
-    leavingAnimation.finished.then(() => open(target, dir)).catch(() => {});
+      { opacity: 0, transform: `translateX(${-dir * 40}px)` }
+    ], { duration: 140, easing: 'ease-in', fill: 'forwards' });
+    leavingAnimation = anim;
+    anim.finished.then(() => {
+      if (leavingAnimation !== anim) return;
+      leavingAnimation = null;
+      open(target, dir);
+    }).catch(() => {});
   }
 
   // Collect all gallery items
@@ -266,16 +314,54 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
 
   lb.addEventListener('click', e => { if (e.target === lb) close(); });
 
-  let lbTouchStartX = null;
-  lb.addEventListener('touchstart', e => {
-    if (e.touches.length === 1) lbTouchStartX = e.touches[0].clientX;
-  }, { passive: true });
-  lb.addEventListener('touchend', e => {
-    if (lbTouchStartX === null || !e.changedTouches.length) return;
-    const dx = e.changedTouches[0].clientX - lbTouchStartX;
-    lbTouchStartX = null;
-    if (Math.abs(dx) > 45) navigate(dx < 0 ? 1 : -1);
-  }, { passive: true });
+  let lbDrag = null;
+  lb.addEventListener('pointerdown', e => {
+    if (!lb.classList.contains('active') || items.length < 2) return;
+    if (e.target.closest('button')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    lbDrag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startTime: performance.now(), active: false, lockedVertical: false };
+  });
+  lb.addEventListener('pointermove', e => {
+    if (!lbDrag || e.pointerId !== lbDrag.id || lbDrag.lockedVertical) return;
+    const dx = e.clientX - lbDrag.startX;
+    const dy = e.clientY - lbDrag.startY;
+    if (!lbDrag.active) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+        lbDrag.lockedVertical = true;
+        return;
+      }
+      if (Math.abs(dx) < 8) return;
+      lbDrag.active = true;
+      lbImg.getAnimations().forEach(a => a.cancel());
+    }
+    e.preventDefault();
+    lbImg.style.transform = `translateX(${dx}px)`;
+    lbImg.style.opacity = String(Math.max(0.45, 1 - Math.abs(dx) / 420));
+  });
+  function endLbDrag(e, commit) {
+    if (!lbDrag || e.pointerId !== lbDrag.id) return;
+    const state = lbDrag;
+    lbDrag = null;
+    if (!state.active) return;
+    const dx = e.clientX - state.startX;
+    const velocity = Math.abs(dx) / Math.max(performance.now() - state.startTime, 1);
+    if (commit && (Math.abs(dx) > 45 || (Math.abs(dx) > 20 && velocity > 0.35))) {
+      lbImg.style.transform = '';
+      lbImg.style.opacity = '';
+      open((current + (dx < 0 ? 1 : -1) + items.length) % items.length, dx < 0 ? 1 : -1);
+    } else {
+      if (!viewerMotion.matches) {
+        lbImg.animate([
+          { transform: lbImg.style.transform || 'translateX(0)', opacity: Number(lbImg.style.opacity || 1) },
+          { transform: 'translateX(0)', opacity: 1 }
+        ], { duration: 200, easing: 'cubic-bezier(.22,.68,.2,1)' });
+      }
+      lbImg.style.transform = '';
+      lbImg.style.opacity = '';
+    }
+  }
+  lb.addEventListener('pointerup', e => endLbDrag(e, true));
+  lb.addEventListener('pointercancel', e => endLbDrag(e, false));
 
   document.addEventListener('keydown', e => {
     if (!lb.classList.contains('active')) return;
@@ -294,18 +380,25 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
 
 /* ---- FAQ ACCORDION ---- */
 (function () {
-  document.querySelectorAll('.faq-q').forEach(btn => {
+  document.querySelectorAll('.faq-q').forEach((btn, idx) => {
+    const item = btn.closest('.faq-item');
+    const answer = item?.querySelector('.faq-a');
+    if (!answer) return;
+    if (!answer.id) answer.id = `faq-panel-${idx + 1}`;
+    btn.setAttribute('aria-controls', answer.id);
     btn.setAttribute('aria-expanded', String(btn.classList.contains('open')));
     btn.addEventListener('click', () => {
-      const item   = btn.closest('.faq-item');
-      const answer = item.querySelector('.faq-a');
       const isOpen = btn.classList.contains('open');
 
       // close all
       document.querySelectorAll('.faq-q.open').forEach(b => {
+        const panel = b.closest('.faq-item')?.querySelector('.faq-a');
         b.classList.remove('open');
         b.setAttribute('aria-expanded', 'false');
-        b.closest('.faq-item').querySelector('.faq-a').classList.remove('open');
+        if (panel) {
+          panel.classList.remove('open');
+          panel.style.maxHeight = '';
+        }
       });
 
       // open clicked if it was closed
@@ -313,6 +406,7 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
         btn.classList.add('open');
         btn.setAttribute('aria-expanded', 'true');
         answer.classList.add('open');
+        answer.style.maxHeight = `${answer.scrollHeight + 28}px`;
       }
     });
   });
@@ -396,8 +490,10 @@ function setupPedHint(el) {
   wrap.appendChild(leftHint);
 
   function updateHints() {
-    leftHint.style.opacity = el.scrollLeft > 4 ? '1' : '0';
-    hint.style.opacity = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 ? '0' : '1';
+    const scrollable = el.scrollWidth > el.clientWidth + 1;
+    el.classList.toggle('is-scrollable', scrollable);
+    leftHint.style.opacity = scrollable && el.scrollLeft > 4 ? '1' : '0';
+    hint.style.opacity = scrollable && el.scrollLeft + el.clientWidth < el.scrollWidth - 4 ? '1' : '0';
   }
   el.addEventListener('scroll', updateHints, { passive: true });
   window.addEventListener('resize', updateHints, { passive: true });
