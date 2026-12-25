@@ -69,7 +69,6 @@
     const slides = [...carousel.querySelectorAll('.home-carousel-slides img')];
     const dots = [...carousel.querySelectorAll('[data-slide-to]')];
     const count = carousel.querySelector('.home-carousel-count');
-    const toggle = carousel.querySelector('[data-carousel-pause]');
     const stage = carousel.querySelector('.home-carousel-slides');
     if (slides.length < 2 || !stage) return;
 
@@ -189,13 +188,6 @@
 
     const sync = () => {
       clearTimeout(timer);
-      if (toggle) {
-        toggle.setAttribute('aria-label', paused ? toggle.dataset.play : toggle.dataset.pause);
-        toggle.setAttribute('aria-pressed', String(paused));
-        toggle.textContent = paused
-          ? (toggle.dataset.playLabel || siteLabel('Pokreni', 'Play'))
-          : (toggle.dataset.pauseLabel || siteLabel('Pauza', 'Pause'));
-      }
       if (!paused && !document.hidden && !stage.classList.contains('is-dragging') &&
           !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
         timer = setTimeout(() => {
@@ -211,13 +203,6 @@
       show(target, target > index ? 1 : -1);
       sync();
     }));
-
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        paused = !paused;
-        sync();
-      });
-    }
 
     // Keyboard navigation when focused anywhere inside the carousel region.
     carousel.addEventListener('keydown', event => {

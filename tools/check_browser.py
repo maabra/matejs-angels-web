@@ -73,8 +73,6 @@ def run(update=False,screenshots_only=False,visual_only=False,mount=''):
             expect(carousel.locator('.home-carousel-count')).to_have_text('2 / 3')
             carousel.locator('[data-slide-to="2"]').click()
             expect(carousel.locator('.home-carousel-count')).to_have_text('3 / 3')
-            pause_btn=carousel.locator('[data-carousel-pause]')
-            pause_btn.click();expect(pause_btn).to_have_attribute('aria-pressed','true')
             stage_box=carousel.locator('.home-carousel-slides').bounding_box()
             assert stage_box
             cy=stage_box['y']+stage_box['height']/2
