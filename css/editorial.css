@@ -102,26 +102,41 @@ figcaption { font-size: 0.78rem; line-height: 1.65; color: var(--text-muted); ma
 .gallery-grid.masonry .gallery-item { margin-bottom: 1rem; }
 .contact-grid h2 { margin-bottom: 1.25rem; }
 .contact-grid, .about-story, .news-body { background: var(--navy); }
-.litter-albums { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1.25rem,2.5vw,2rem); align-items: stretch; }
-.litter-album { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 8px; background: linear-gradient(168deg, #1b2f45 0%, #132234 100%); color: var(--cream); border: 1px solid rgba(250,246,240,.14); box-shadow: 0 10px 28px rgba(0,0,0,.28); transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
-.litter-album:hover { transform: translateY(-3px); border-color: rgba(212,175,55,.45); box-shadow: 0 16px 36px rgba(0,0,0,.38); }
-.litter-album-photo { aspect-ratio: 3/2; overflow: hidden; background: #0f1d2d; border-bottom: 1px solid rgba(250,246,240,.08); }
-.litter-album-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 250ms ease; }
-.litter-album-body { display: flex; flex-direction: column; flex: 1; padding: clamp(1.25rem,2vw,1.65rem); gap: 0.75rem; }
-.litter-album h2 { color: var(--cream); font-size: 1.55rem; line-height: 1.2; font-weight: 500; transition: color 180ms ease; }
-.litter-album:hover h2 { color: var(--gold-light); }
-.litter-album-breed { color: rgba(240,208,96,.85); font-size: .8rem; letter-spacing: .02em; line-height: 1.55; min-height: 2.5em; }
+.litter-albums { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1.25rem,2.2vw,1.75rem); align-items: stretch; }
+.litter-album, a.dog-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 8px; background: linear-gradient(168deg, #192c41 0%, #122133 100%); color: var(--cream); border: 1px solid rgba(250,246,240,.13); box-shadow: 0 8px 24px rgba(0,0,0,.24); transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
+.litter-album:hover, a.dog-card[href]:hover { transform: translateY(-2px); border-color: rgba(212,175,55,.42); box-shadow: 0 14px 32px rgba(0,0,0,.34); }
+.litter-album:focus-visible, a.dog-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.litter-album-photo, a.dog-card .ribbon-wrapper { overflow: hidden; background: #0f1d2d; border-bottom: 1px solid rgba(250,246,240,.08); }
+.litter-album-photo { aspect-ratio: 3/2; }
+.litter-album-photo img, a.dog-card .dog-card-img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; transition: transform 250ms ease; }
+.litter-album-photo img { object-position: center; }
+a.dog-card .dog-card-img { aspect-ratio: 4/3; object-position: center 35%; }
+.litter-album-body, a.dog-card .dog-card-body { display: flex; flex-direction: column; flex: 1; padding: clamp(1.15rem,1.8vw,1.45rem); border-bottom: 0; }
+.litter-album-body { gap: 0.7rem; }
+a.dog-card .dog-card-body { gap: 0.25rem; }
+.litter-album h2, a.dog-card .dog-card-name { color: var(--cream); font-family: var(--font-serif); line-height: 1.22; font-weight: 500; transition: color 180ms ease; }
+.litter-album h2 { font-size: 1.48rem; }
+a.dog-card .dog-card-name { font-size: 1.32rem; margin-bottom: 0; }
+.litter-album:hover h2, a.dog-card:hover .dog-card-name { color: var(--gold-light); }
+.litter-album-breed, a.dog-card .dog-card-call { color: rgba(240,208,96,.85); font-size: .82rem; line-height: 1.5; }
+.litter-album-breed { letter-spacing: .02em; min-height: 2.4em; }
+a.dog-card .dog-card-call { font-size: .9rem; margin-bottom: .45rem; }
+a.dog-card .dog-card-call::before { color: #9fb0c1; opacity: .85; }
 .litter-album-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem .75rem; }
-.litter-album-meta p { color: #b6c2cf; font-size: .74rem; }
-.litter-album-meta > span { color: var(--gold-light); background: rgba(212,175,55,.14); border: 1px solid rgba(212,175,55,.34); padding: .2rem .55rem; border-radius: 999px; font-size: .7rem; font-weight: 500; white-space: nowrap; }
+.litter-album-meta p { color: #9fb0c1; font-size: .74rem; }
+.litter-album-meta > span { color: var(--gold-light); background: rgba(212,175,55,.12); border: 1px solid rgba(212,175,55,.3); padding: .18rem .55rem; border-radius: 999px; font-size: .7rem; font-weight: 500; white-space: nowrap; }
 .litter-album-names { color: #d5dce4; font-size: .78rem; line-height: 1.75; flex: 1; }
-.litter-album-action { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .75rem; margin-top: auto; border-top: 1px solid rgba(250,246,240,.1); color: var(--gold); font-size: .8rem; font-weight: 600; letter-spacing: .02em; transition: color 160ms ease; }
+.litter-album-action { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .75rem; margin-top: auto; border-top: 1px solid rgba(250,246,240,.09); color: var(--gold); font-size: .8rem; font-weight: 600; letter-spacing: .02em; transition: color 160ms ease; }
 .litter-album:hover .litter-album-action { color: var(--gold-light); text-decoration: underline; text-underline-offset: 4px; }
-.litter-album:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
-.litter-enquiry { margin-top: var(--section-space); padding: clamp(1.75rem,4vw,3rem); background: linear-gradient(155deg, #192c41 0%, #122031 100%); border: 1px solid rgba(250,246,240,.14); border-radius: 8px; box-shadow: 0 10px 28px rgba(0,0,0,.22); }
+a.dog-card .dog-card-meta { font-size: .8rem; color: #c9d2dc; gap: .35rem .75rem; margin-top: .15rem; }
+a.dog-card .dog-card-meta .dog-card-born { color: #9fb0c1; font-size: .75rem; margin-top: .1rem; }
+.litter-enquiry { margin-top: var(--section-space); padding: clamp(1.75rem,4vw,3rem); background: linear-gradient(155deg, #192c41 0%, #122031 100%); border: 1px solid rgba(250,246,240,.13); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.22); }
 .litter-enquiry h3 { font-size: 1.6rem; font-weight: 500; }
 .litter-enquiry p { max-width: 62ch; color: var(--text-muted); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .litter-album:hover .litter-album-photo img { transform: scale(1.035); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .litter-album:hover .litter-album-photo img,
+  a.dog-card[href]:hover .dog-card-img { transform: scale(1.03); }
+}
 @media (max-width: 1100px) { .litter-albums { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 560px) { .litter-albums { grid-template-columns: minmax(0,1fr); gap: 1.5rem; } .litter-album-breed { min-height: 0; } }
 @media (min-width: 1351px) { .nav-links { gap: 0; } .nav-links a { padding-inline: 0.55rem; font-size: 0.8rem; } }
@@ -154,7 +169,7 @@ figcaption { font-size: 0.78rem; line-height: 1.65; color: var(--text-muted); ma
   .dog-profile-sidebar .dog-img-frame img { max-height: 430px; }
   .dog-profile-grid { gap: 2rem; }
 }
-@media (prefers-reduced-motion: reduce) { .btn, .section-link, .home-paths a, .litter-album, .contact-email { transition: none; } .litter-album:hover, .contact-email:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .section-link, .home-paths a, .litter-album, a.dog-card, .contact-email { transition: none; } .litter-album:hover, a.dog-card[href]:hover, .contact-email:hover { transform: none; } }
 
 @media (min-width: 901px) { .home-intro .hero-logo { width: min(480px, calc((100% - clamp(2rem,5vw,5rem)) * .46)); margin-top: -.75rem; } }
 
