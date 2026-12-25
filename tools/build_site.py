@@ -46,7 +46,7 @@ def build(check=False):
             active = ' class="active" aria-current="page"' if path == target else ''
             nav.append(f'<li><a href="{link(target)}"{active}>{c[key]}</a></li>')
         values = {
-            'home': link(home), 'logo': posixpath.relpath('images/index/logotransparent.png', posixpath.dirname(path) or '.'),
+            'home': link(home), 'logo': posixpath.relpath('images/optimized/navbar-logo-96.webp', posixpath.dirname(path) or '.'),
             'kennel': c['kennel'], 'nav_links': '\n'.join(nav), 'menu': c['menu'],
             'language_links': ''.join(f'<a href="{link(path if code == lang else page["pair"])}" lang="{code}" hreflang="{code}"' + (' class="active" aria-current="page"' if code == lang else '') + f'>{code.upper()}</a>' for code in ['en','hr']),
             'pages': c['pages'], 'more': c['more'], 'contact': c['contact'], 'footer_intro': c['footer_intro'],
@@ -134,6 +134,10 @@ def build(check=False):
             if info.get('variants') and 'srcset=' not in tag:
                 variants = ', '.join(posixpath.relpath(v['path'],posixpath.dirname(path) or '.')+f' {v["width"]}w' for v in info['variants'])
                 sizes='(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 800px'
+                context=source[max(0,m.start()-240):m.start()]
+                gallery_open=max(context.rfind('<a class="gallery-item"'),context.rfind('<div class="gallery-item"'))
+                gallery_close=max(context.rfind('</a>'),context.rfind('</div>'))
+                if gallery_open>gallery_close:sizes='(max-width: 640px) 50vw, (max-width: 1000px) 50vw, 800px'
                 if 'litter-album-photo' in source[max(0,m.start()-100):m.start()]:sizes='(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 300px'
                 tag = tag[:-1]+f' srcset="{variants}" sizes="{sizes}">'
             return tag

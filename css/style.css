@@ -1886,8 +1886,7 @@ a.health-card[href]:hover { border-color: var(--gold); }
 .litter-meta-item { font-size: 0.82rem; color: var(--text-muted); }
 .litter-meta-item strong { color: var(--gold); display: block; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; margin-bottom: 0.2rem; }
 
-/* ---- ANIMATED KENNEL BACKGROUND PATTERN ---- */
-/* Slowly drifting paws and bones on a larger, irregularly spaced tile. */
+/* ---- KENNEL BACKGROUND PATTERN ---- */
 .bg-kennel-pattern {
   position: fixed;
   inset: 0;
@@ -1896,12 +1895,6 @@ a.health-card[href]:hover { border-color: var(--gold); }
   background-image: var(--kennel-pattern-image);
   background-size: 720px 640px;
   opacity: 0.052;
-  animation: bgKennelDrift 100s linear infinite;
-}
-
-@keyframes bgKennelDrift {
-  from { background-position: 0 0; }
-  to   { background-position: 720px -640px; }
 }
 
 /* Ensure page content stays above the background pattern */
@@ -2085,6 +2078,9 @@ a.health-card[href]:hover { border-color: var(--gold); }
   .nav-logo img, .nav-logo-fallback { height: 38px; width: 38px; }
   .nav-brand { font-size: 0.97rem; }
   .nav-brand small { display: none; }
+}
+@media (max-width: 640px) {
+  .navbar { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 }
 @media (max-width: 359px) {
   .nav-brand { font-size: 0.85rem; }

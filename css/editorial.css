@@ -243,10 +243,10 @@ html { scrollbar-gutter: stable; }
   .contact-person { padding: 1.25rem; }
   .contact-person-actions { flex-wrap: nowrap; }
 }
-/* Apply the same drift on painted sections, rather than hiding it underneath. */
+/* Keep the kennel pattern static to avoid continuous background repaints. */
 :root { --kennel-pattern-image: url('../images/index/kennel-pattern.svg?v=warm3'); }
 .bg-kennel-pattern { display: none; }
-.section, .section-sm { background-image: var(--kennel-pattern-image); background-size: 720px 640px; animation: bgKennelDrift 100s linear infinite; }
+.section, .section-sm { background-image: var(--kennel-pattern-image); background-size: 720px 640px; }
 @media (prefers-reduced-motion: reduce) { .section, .section-sm, .hero { animation: none; } }
 
 .footer { background-image: none; animation: none; }
@@ -343,7 +343,7 @@ a.facebook-link, a.whatsapp-link, a.viber-link,
 .editorial-copy a.quiet-link.facebook-link { column-gap: 5px; }
 
 /* A crisp warm edge lifts the transparent landing logo from the navy. */
-.home-intro .hero-logo { filter: drop-shadow(.65px 0 0 #f0d878) drop-shadow(-.65px 0 0 #f0d878) drop-shadow(0 .65px 0 #f0d878) drop-shadow(0 -.65px 0 #f0d878); }
+.home-intro .hero-logo { filter: drop-shadow(0 0 1px #f0d878); }
 
 .footer a.whatsapp-link, .contact-info-text a.whatsapp-link { color: var(--whatsapp-link); }
 

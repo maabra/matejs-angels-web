@@ -5,7 +5,17 @@ from PIL import Image,ImageOps
 import hashlib,json,posixpath,re
 
 ROOT=Path(__file__).resolve().parent.parent
+
+def prepare_nav_logo():
+    with Image.open(ROOT/'images/index/logotransparent.png') as original:
+        image=ImageOps.exif_transpose(original).convert('RGBA')
+    image.thumbnail((96,96),Image.Resampling.LANCZOS)
+    canvas=Image.new('RGBA',(96,96),(0,0,0,0))
+    canvas.alpha_composite(image,((96-image.width)//2,(96-image.height)//2))
+    canvas.save(ROOT/'images/optimized/navbar-logo-96.webp','WEBP',quality=88,method=6)
+
 def main():
+    prepare_nav_logo()
     manifest={};original_bytes=0;responsive_bytes=0;count=0
     output=ROOT/'images/responsive';output.mkdir(exist_ok=True)
     routes={r['path']:r for r in json.loads((ROOT/'content/routes.json').read_text('utf-8'))}

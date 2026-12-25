@@ -37,6 +37,16 @@ def resolve(page,ref):
 
 def main():
     subprocess.run([sys.executable,str(ROOT/'tools/build_site.py'),'--check'],check=True,cwd=ROOT)
+    logo=ROOT/'images/optimized/navbar-logo-96.webp'
+    assert logo.is_file() and logo.stat().st_size<10_000,('optimized navbar logo missing or oversized',logo)
+    for path in ['index.html','en/index.html','en/gallery.html','en/litter-h.html']:
+        source=(ROOT/path).read_text('utf-8')
+        assert 'navbar-logo-96.webp' in source,('navbar logo not optimized',path)
+    for path in ['en/gallery.html','en/litter-h.html']:
+        source=(ROOT/path).read_text('utf-8')
+        assert 'sizes="(max-width: 640px) 50vw,' in source,('two-column mobile gallery sizes missing',path)
+    styles=(ROOT/'css/style.css').read_text('utf-8')+(ROOT/'css/editorial.css').read_text('utf-8')
+    assert 'bgKennelDrift' not in styles,('continuous kennel pattern animation remains',)
     routes=json.loads((ROOT/'content/routes.json').read_text('utf-8'));pages={}
     strings=json.loads((ROOT/'content/strings.json').read_text('utf-8'))
     assert strings['en'].keys()==strings['hr'].keys(),'Missing common translation'

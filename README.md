@@ -21,7 +21,8 @@ The build uses only Python’s standard library.
 
 When adding photographs, install `requirements-dev.txt`, then run
 `python tools/prepare_media.py` before rebuilding. Originals remain available;
-large photos receive appropriately sized WebP alternatives.
+large photos receive appropriately sized WebP alternatives. This step also
+generates the 96×96 WebP navbar logo from its full-size source.
 
 ## Validate before publishing
 
