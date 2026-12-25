@@ -23,10 +23,18 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
     hamburger.type = 'button';
     hamburger.setAttribute('aria-controls', navLinks.id);
     navLinks.dataset.menuLabel = siteLabel('Istražite uzgajivačnicu', 'Explore the kennel');
+    const backdrop = document.createElement('div');
+    backdrop.className = 'nav-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener('click', () => closeMenu(true));
+
     function setMenu(open, focusFirst = false) {
       open = open && compact.matches;
       hamburger.classList.toggle('open', open);
       navLinks.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+      document.body.classList.toggle('nav-open', open);
       hamburger.setAttribute('aria-expanded', String(open));
       hamburger.setAttribute('aria-label', open ? siteLabel('Zatvori izbornik', 'Close menu') : siteLabel('Otvori izbornik', 'Open menu'));
       navLinks.inert = compact.matches && !open;
@@ -316,49 +324,67 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
 
   let lbDrag = null;
   lb.addEventListener('pointerdown', e => {
-    if (!lb.classList.contains('active') || items.length < 2) return;
+    if (!lb.classList.contains('active')) return;
     if (e.target.closest('button')) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    lbDrag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startTime: performance.now(), active: false, lockedVertical: false };
+    lbDrag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startTime: performance.now(), axis: null };
   });
   lb.addEventListener('pointermove', e => {
-    if (!lbDrag || e.pointerId !== lbDrag.id || lbDrag.lockedVertical) return;
+    if (!lbDrag || e.pointerId !== lbDrag.id) return;
     const dx = e.clientX - lbDrag.startX;
     const dy = e.clientY - lbDrag.startY;
-    if (!lbDrag.active) {
-      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
-        lbDrag.lockedVertical = true;
+    if (!lbDrag.axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx) && dy > 0) {
+        lbDrag.axis = 'y';
+        lbImg.getAnimations().forEach(a => a.cancel());
+      } else if (items.length > 1 && Math.abs(dx) >= Math.abs(dy)) {
+        lbDrag.axis = 'x';
+        lbImg.getAnimations().forEach(a => a.cancel());
+      } else {
         return;
       }
-      if (Math.abs(dx) < 8) return;
-      lbDrag.active = true;
-      lbImg.getAnimations().forEach(a => a.cancel());
     }
     e.preventDefault();
-    lbImg.style.transform = `translateX(${dx}px)`;
-    lbImg.style.opacity = String(Math.max(0.45, 1 - Math.abs(dx) / 420));
+    if (lbDrag.axis === 'x') {
+      lbImg.style.transform = `translateX(${dx}px)`;
+      lbImg.style.opacity = String(Math.max(0.45, 1 - Math.abs(dx) / 420));
+    } else if (lbDrag.axis === 'y') {
+      const pull = Math.max(0, dy);
+      lbImg.style.transform = `translateY(${pull}px) scale(${Math.max(0.88, 1 - pull / 1000)})`;
+      lbImg.style.opacity = String(Math.max(0.35, 1 - pull / 320));
+    }
   });
   function endLbDrag(e, commit) {
     if (!lbDrag || e.pointerId !== lbDrag.id) return;
     const state = lbDrag;
     lbDrag = null;
-    if (!state.active) return;
+    if (!state.axis) return;
     const dx = e.clientX - state.startX;
-    const velocity = Math.abs(dx) / Math.max(performance.now() - state.startTime, 1);
-    if (commit && (Math.abs(dx) > 45 || (Math.abs(dx) > 20 && velocity > 0.35))) {
-      lbImg.style.transform = '';
-      lbImg.style.opacity = '';
-      open((current + (dx < 0 ? 1 : -1) + items.length) % items.length, dx < 0 ? 1 : -1);
-    } else {
-      if (!viewerMotion.matches) {
-        lbImg.animate([
-          { transform: lbImg.style.transform || 'translateX(0)', opacity: Number(lbImg.style.opacity || 1) },
-          { transform: 'translateX(0)', opacity: 1 }
-        ], { duration: 200, easing: 'cubic-bezier(.22,.68,.2,1)' });
+    const dy = e.clientY - state.startY;
+    const elapsed = Math.max(performance.now() - state.startTime, 1);
+    if (state.axis === 'y') {
+      if (commit && (dy > 80 || (dy > 40 && dy / elapsed > 0.4))) {
+        close();
+        return;
       }
-      lbImg.style.transform = '';
-      lbImg.style.opacity = '';
+    } else if (state.axis === 'x') {
+      const velocity = Math.abs(dx) / elapsed;
+      if (commit && (Math.abs(dx) > 45 || (Math.abs(dx) > 20 && velocity > 0.35))) {
+        lbImg.style.transform = '';
+        lbImg.style.opacity = '';
+        open((current + (dx < 0 ? 1 : -1) + items.length) % items.length, dx < 0 ? 1 : -1);
+        return;
+      }
     }
+    if (!viewerMotion.matches) {
+      lbImg.animate([
+        { transform: lbImg.style.transform || 'translate(0,0)', opacity: Number(lbImg.style.opacity || 1) },
+        { transform: 'translate(0,0)', opacity: 1 }
+      ], { duration: 200, easing: 'cubic-bezier(.22,.68,.2,1)' });
+    }
+    lbImg.style.transform = '';
+    lbImg.style.opacity = '';
   }
   lb.addEventListener('pointerup', e => endLbDrag(e, true));
   lb.addEventListener('pointercancel', e => endLbDrag(e, false));

@@ -358,12 +358,74 @@ a.facebook-link, a.whatsapp-link, a.viber-link,
 }
 
 /* Interactive UX refinements: tap targets, scroll offsets, zoom/drag cues, form feedback */
-.tab-btn { min-height: 44px; }
+a, button, input, textarea, select { touch-action: manipulation; -webkit-tap-highlight-color: rgba(212,175,55,.16); }
+.tab-btn { min-height: 44px; flex-shrink: 0; }
 .ped-outer.is-scrollable { cursor: grab; }
 .ped-outer.ped-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
-.lightbox img { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+.lightbox img { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
 .care-page .section img, .care-page .section-mid img { cursor: zoom-in; }
 .care-page .section img:focus-visible, .care-page .section-mid img:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 section[id], h2[id], div[id] { scroll-margin-top: 88px; }
 .composer-status { margin-top: 1rem; padding: .85rem 1rem; border-radius: 5px; border: 1px solid rgba(113,88,28,.35); background: rgba(255,250,243,.9); color: var(--ink); font-size: .88rem; line-height: 1.6; }
 .section-ivory .home-carousel-dots button:focus-visible { outline-color: var(--ink); }
+
+/* Breed section jump pills on Our Dogs */
+.breed-jump-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.25rem; }
+.breed-jump-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: .45rem 1rem; border-radius: 999px; border: 1px solid rgba(250,246,240,.16); background: rgba(24,43,64,.65); color: var(--cream); font-size: .82rem; font-weight: 500; transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease; }
+.breed-jump-nav a:hover, .breed-jump-nav a:focus-visible { border-color: rgba(212,175,55,.55); color: var(--gold-light); background: rgba(212,175,55,.1); }
+
+/* Mobile navigation backdrop & scroll lock */
+.nav-backdrop { position: fixed; inset: 0; background: rgba(5,10,18,.58); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 180ms ease, visibility 180ms ease; z-index: 998; }
+.nav-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+body.nav-open { overflow: hidden; }
+
+/* Hide floating back-to-top whenever a modal/overlay/consent dialog is visible */
+body:has(.privacy-consent[open]) .back-to-top,
+body:has(.lightbox.active) .back-to-top,
+body.nav-open .back-to-top { opacity: 0; pointer-events: none; }
+
+/* Mobile-first touch & layout ergonomics */
+@media (max-width: 900px) {
+  /* Prevent iOS Safari auto-zoom on form fields */
+  .form-group :is(input, textarea, select) { font-size: 16px; min-height: 46px; }
+  /* Comfortable touch targets in mobile top bar */
+  .lang-switch { padding: 3px; gap: 2px; }
+  .lang-switch a { min-width: 38px; min-height: 36px; padding: 0 .5rem; display: inline-flex; align-items: center; justify-content: center; font-size: .78rem; }
+  .ped-outer, .pedigree-wrapper { -webkit-overflow-scrolling: touch; }
+  .tabs-nav { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+}
+
+@media (max-width: 640px) {
+  /* Comfortable full-width primary CTAs & thumb-reachable controls */
+  .welcome-contact .btn, .litter-enquiry .btn { width: 100%; min-height: 46px; }
+  .home-paths a:last-child { min-height: 44px; padding-block: .5rem; }
+  .breed-jump-nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: calc(var(--page-gutter) * -1); padding-inline: var(--page-gutter); padding-bottom: .25rem; }
+  .breed-jump-nav::-webkit-scrollbar { display: none; }
+  .breed-jump-nav a { flex-shrink: 0; min-height: 44px; padding: .5rem 1.05rem; }
+
+  /* Two-column compact puppy showcase on phones */
+  .puppy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  .puppy-card-body { padding: .8rem .75rem; }
+  .puppy-card-name { font-size: 1rem; }
+
+  /* Cleaner 2-column metadata grid on litter headers */
+  .litter-header-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem 1rem; }
+
+  /* More readable pedigree tree on narrow screens */
+  .ped-card { width: 178px; min-height: 84px; padding: 8px 10px; }
+  .ped-card-name { font-size: .72rem; }
+
+  /* Full-bleed mobile lightbox with thumb-friendly bottom prev/next controls */
+  .lightbox { padding: max(3.75rem, calc(env(safe-area-inset-top) + 3.25rem)) 12px max(5rem, calc(env(safe-area-inset-bottom) + 4.5rem)); }
+  .lightbox-inner { width: 100%; height: 100%; }
+  .lightbox-close { top: max(.65rem, env(safe-area-inset-top)); right: .65rem; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(13,27,42,.72); border: 1px solid rgba(250,246,240,.18); font-size: 1.75rem; }
+  .lightbox-btn { top: auto; bottom: max(.9rem, env(safe-area-inset-bottom)); transform: none; width: 48px; height: 48px; background: rgba(13,27,42,.88); border-color: rgba(212,175,55,.45); }
+  #lb-prev { left: 1rem; }
+  #lb-next { right: 1rem; }
+  .lightbox-caption { padding-inline: 3.5rem; font-size: .82rem; }
+
+  /* Safe-area aware floating back-to-top & comfortable footer tap targets */
+  .back-to-top { bottom: max(1rem, env(safe-area-inset-bottom)); right: 1rem; }
+  .footer-col li a { display: inline-block; padding-block: .32rem; }
+  .footer-bottom a, .privacy-settings-link { display: inline-block; padding-block: .3rem; }
+}
