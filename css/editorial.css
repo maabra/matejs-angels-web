@@ -162,8 +162,8 @@ figcaption { font-size: 0.78rem; line-height: 1.65; color: var(--text-muted); ma
 html { scrollbar-gutter: stable; }
 @media (min-width: 1351px) {
   .navbar-inner { display: grid; grid-template-columns: 250px minmax(0,1fr) 250px; gap: 1rem; }
-  .nav-links { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); width: 100%; }
-  .nav-links a { display: block; text-align: center; padding-inline: .15rem; }
+  .nav-links { display: flex; align-items: center; justify-content: center; gap: clamp(.95rem, 1.65vw, 1.75rem); width: 100%; }
+  .nav-links a { display: inline-flex; align-items: center; padding-inline: .2rem; white-space: nowrap; }
   .nav-right { width: 100%; margin-left: 0; justify-content: flex-end; }
 }
 .home-carousel { min-width: 0; grid-column: 1; grid-row: 1; user-select: none; -webkit-user-select: none; }
