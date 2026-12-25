@@ -15,14 +15,6 @@
       "hero": "<section class=\"hero\">\n      <div class=\"hero-overlay\"></div>\n      <div class=\"hero-content\">\n        <h1>Briga o <em>psima</em></h1>\n        <p>Bilješke o svakodnevnoj njezi kavalira i pomeranaca te hrana, pribor za njegu dlake i proizvodi prikazani na našoj stranici.</p>\n        <div class=\"hero-actions\">\n          <a href=\"#kavaliri\" class=\"btn btn-primary\">Cavalier King Charles španijeli</a>\n          <a href=\"#pomeranci\" class=\"btn btn-outline\">Pomeranci</a>\n        </div>\n      </div>\n      <div class=\"hero-bar\"></div>\n    </section>"
     }
   },
-  "en-chronology": {
-    "en": {
-      "hero": "<section class=\"hero\">\n      <div class=\"hero-overlay\"></div>\n      <div class=\"hero-content\">\n        <h1>Kennel <em>chronology</em></h1>\n        <p>The dogs and litters that have been part of our life over the years.</p>\n      </div>\n      <div class=\"hero-bar\"></div>\n    </section>"
-    },
-    "hr": {
-      "hero": "<section class=\"hero\">\n      <div class=\"hero-overlay\"></div>\n      <div class=\"hero-content\">\n        <h1>Kronologija <em>uzgajivačnice</em></h1>\n        <p>Psi i legla koji su kroz godine bili dio našeg života.</p>\n      </div>\n      <div class=\"hero-bar\"></div>\n    </section>"
-    }
-  },
   "en-contact": {
     "en": {
       "hero": "<section class=\"hero\">\n      <div class=\"hero-overlay\"></div>\n      <div class=\"hero-content\">\n        <h1>Contact <em>us</em></h1>\n        <p>Questions about our dogs or a litter? Get in touch.</p>\n      </div>\n      <div class=\"hero-bar\"></div>\n    </section>"

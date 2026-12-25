@@ -51,7 +51,7 @@ def build(check=False):
             'language_links': ''.join(f'<a href="{link(path if code == lang else page["pair"])}" lang="{code}" hreflang="{code}"' + (' class="active" aria-current="page"' if code == lang else '') + f'>{code.upper()}</a>' for code in ['en','hr']),
             'pages': c['pages'], 'more': c['more'], 'contact': c['contact'], 'footer_intro': c['footer_intro'],
             'footer_pages': ''.join(f'<li><a href="{link(prefix+c["routes"][key]+".html")}">{c[key]}</a></li>' for key in ['about','dogs','litters','gallery','contact']),
-            'footer_more': ''.join(f'<li><a href="{link(prefix+c["routes"][key]+".html")}">{c[key]}</a></li>' for key in ['news','history','care','faq']) + f'<li><a href="{link(page["pair"])}" lang="{other}">{strings[other]["language"]}</a></li>',
+            'footer_more': f'<li><a href="{link(prefix+c["routes"]["news"]+".html")}">{c["news"]}</a></li>' + f'<li><a href="{link(prefix+c["routes"]["about"]+".html")}#{"chronology" if lang=="en" else "kronologija"}">{c["history"]}</a></li>' + ''.join(f'<li><a href="{link(prefix+c["routes"][key]+".html")}">{c[key]}</a></li>' for key in ['care','faq']) + f'<li><a href="{link(page["pair"])}" lang="{other}">{strings[other]["language"]}</a></li>',
             'privacy': c['privacy'], 'privacy_url': link(prefix+c['routes']['privacy']+'.html'),
             'copyright': c['copyright'], 'made': c['made'], 'counter': c['counter'], 'country': c['country'],
         }

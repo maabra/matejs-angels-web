@@ -17,12 +17,6 @@
     "copy_key": "en-care"
   },
   {
-    "path": "en/chronology.html",
-    "lang": "en",
-    "pair": "hr/kronologija.html",
-    "copy_key": "en-chronology"
-  },
-  {
     "path": "en/contact.html",
     "lang": "en",
     "pair": "hr/kontakt.html",
@@ -238,12 +232,6 @@
     "lang": "hr",
     "pair": "en/contact.html",
     "copy_key": "en-contact"
-  },
-  {
-    "path": "hr/kronologija.html",
-    "lang": "hr",
-    "pair": "en/chronology.html",
-    "copy_key": "en-chronology"
   },
   {
     "path": "hr/legla.html",

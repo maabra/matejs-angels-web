@@ -27,7 +27,6 @@
       "news": "news",
       "care": "care",
       "contact": "contact",
-      "history": "chronology",
       "faq": "faq",
       "privacy": "privacy"
     },
@@ -81,7 +80,6 @@
       "news": "vijesti",
       "care": "briga",
       "contact": "kontakt",
-      "history": "kronologija",
       "faq": "faq",
       "privacy": "privatnost"
     },

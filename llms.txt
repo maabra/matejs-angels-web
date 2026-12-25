@@ -8,7 +8,7 @@ The site is available in English and Croatian. The Croatian homepage is `/`; the
 
 - [English home](https://matejsangels.com/en/)
 - [Croatian home](https://matejsangels.com/)
-- [About the kennel (EN)](https://matejsangels.com/en/about) · [HR](https://matejsangels.com/hr/o-nama)
+- [About the kennel & history (EN)](https://matejsangels.com/en/about) · [HR](https://matejsangels.com/hr/o-nama)
 - [Our dogs (EN)](https://matejsangels.com/en/our-dogs) · [HR](https://matejsangels.com/hr/nasi-psi)
 - [Dog care guide (EN)](https://matejsangels.com/en/care) · [HR](https://matejsangels.com/hr/briga)
 - [Litter albums (EN)](https://matejsangels.com/en/litters) · [HR](https://matejsangels.com/hr/legla)
@@ -16,7 +16,6 @@ The site is available in English and Croatian. The Croatian homepage is `/`; the
 - [News (EN)](https://matejsangels.com/en/news) · [HR](https://matejsangels.com/hr/vijesti)
 - [Photo gallery (EN)](https://matejsangels.com/en/gallery) · [HR](https://matejsangels.com/hr/galerija)
 - [Contact (EN)](https://matejsangels.com/en/contact) · [HR](https://matejsangels.com/hr/kontakt)
-- [Kennel history (EN)](https://matejsangels.com/en/chronology) · [HR](https://matejsangels.com/hr/kronologija)
 
 The dog and litter index pages link to individual profiles and litter albums. For current puppy availability or visit arrangements, use the contact page.
 

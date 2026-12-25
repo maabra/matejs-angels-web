@@ -21,8 +21,10 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
 RewriteRule ^ https://matejsangels.com%{REQUEST_URI} [R=301,L,NE]
 
-# The former blog listing is an alias of the news page.
+# The former blog listing is an alias of the news page; chronology is now part of About.
 RewriteRule ^hr/blog(?:\.html)?/?$ /hr/vijesti [R=301,L]
+RewriteRule ^en/chronology(?:\.html)?/?$ /en/about#chronology [R=301,L,NE]
+RewriteRule ^hr/kronologija(?:\.html)?/?$ /hr/o-nama#kronologija [R=301,L,NE]
 
 # Redirect requested HTML filenames, not internal extensionless rewrites.
 RewriteCond %{THE_REQUEST} \s/+[^?\s]*index\.html(?:[?\s]) [NC]
