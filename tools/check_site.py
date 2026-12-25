@@ -132,6 +132,12 @@ def main():
             ))
             assert summary is not None,('missing litter colour summary',path)
             assert len(summary)==len(set(summary)) and set(summary)==set(puppy_colours),('litter colour summary does not match puppy badges',path,summary,puppy_colours)
+    for album in json.loads((ROOT/'content/litter-albums.json').read_text('utf-8')):
+        letter=album['letter'].lower()
+        for path in [ROOT/'en'/f'litter-{letter}.html',ROOT/'hr'/f'leglo-{letter}.html']:
+            text=path.read_text('utf-8')
+            for puppy in re.split(r',\s*|\s*&\s*',album['names']):
+                assert puppy.strip() in text,('litter album puppy name mismatch',path,puppy)
     sitemap={item.text for item in ET.parse(ROOT/'sitemap.xml').getroot().iter() if item.tag.endswith('}loc')}
     canonical_urls=set()
     canonical_by_path={}

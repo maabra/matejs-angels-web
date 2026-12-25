@@ -60,7 +60,7 @@ def run(update=False,screenshots_only=False,visual_only=False,mount=''):
                                 assert current.size==before.size,('screenshot size changed',name)
                                 diff=ImageChops.difference(current.convert('RGB'),before.convert('RGB'))
                                 # Tiny antialiasing differences are allowed; meaningful changes need review.
-                                pixels=sum(1 for r,g,b in diff.getdata() if max(r,g,b)>24)
+                                pixels=sum(1 for r,g,b in (diff.get_flattened_data() if hasattr(diff,'get_flattened_data') else diff.getdata()) if max(r,g,b)>24)
                                 if pixels/(current.width*current.height)>.005:
                                     diff.save(artifacts/('diff-'+name));raise AssertionError(('visual change requires review',name))
             page.goto(base+'/en/dogs/archie',wait_until='load')
