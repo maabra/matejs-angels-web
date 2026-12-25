@@ -876,7 +876,7 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
           expiresAt = 0;
         }
         syncOptionalServices();
-        if (!hasStoredConsent) setPanelVisible(true);
+        if (!hasStoredConsent && !document.querySelector('.privacy-page')) setPanelVisible(true);
         analyticsToggle.checked = consent.analytics;
         mediaToggle.checked = consent.media;
       }
@@ -1141,14 +1141,14 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
     scheduleExpiry();
     analyticsToggle.checked = consent.analytics;
     mediaToggle.checked = consent.media;
-    setPanelVisible(!hasStoredConsent);
+    setPanelVisible(!hasStoredConsent && !document.querySelector('.privacy-page'));
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && (storageAvailable || (expiresAt && Date.now() >= expiresAt))) {
       readConsent();
       syncOptionalServices();
       scheduleExpiry();
-      if (!hasStoredConsent) setPanelVisible(true);
+      if (!hasStoredConsent && !document.querySelector('.privacy-page')) setPanelVisible(true);
       analyticsToggle.checked = consent.analytics;
       mediaToggle.checked = consent.media;
     }

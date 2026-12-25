@@ -138,6 +138,9 @@ def main():
             text=path.read_text('utf-8')
             for puppy in re.split(r',\s*|\s*&\s*',album['names']):
                 assert puppy.strip() in text,('litter album puppy name mismatch',path,puppy)
+    en_faq_count=len(re.findall(r'class="faq-q"',(ROOT/'en/faq.html').read_text('utf-8')))
+    hr_faq_count=len(re.findall(r'class="faq-q"',(ROOT/'hr/faq.html').read_text('utf-8')))
+    assert en_faq_count==hr_faq_count,('EN/HR FAQ question count mismatch',en_faq_count,hr_faq_count)
     sitemap={item.text for item in ET.parse(ROOT/'sitemap.xml').getroot().iter() if item.tag.endswith('}loc')}
     canonical_urls=set()
     canonical_by_path={}
