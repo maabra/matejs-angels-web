@@ -591,21 +591,6 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
   if (img.complete && img.naturalWidth === 0) showFallback();
 });
 
-/* ---- BACK TO TOP ---- */
-(function () {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'back-to-top';
-  btn.setAttribute('aria-label', siteLabel('Povratak na vrh', 'Back to top'));
-  btn.textContent = siteLabel('Vrh', 'Top');
-  document.body.appendChild(btn);
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  window.addEventListener('scroll', () => {
-    btn.classList.toggle('visible', window.scrollY > 500);
-  }, { passive: true });
-  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' }));
-})();
-
 /* ---- KONAMI CODE: SECRET ZYWOO EASTER EGG ---- */
 (function () {
   const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];

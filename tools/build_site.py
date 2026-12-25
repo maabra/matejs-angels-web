@@ -67,7 +67,7 @@ def build(check=False):
                     'album_photo':posixpath.relpath(album['cover'],posixpath.dirname(path)),
                     'album_alt':copy['alt'], 'album_title':('Litter ' if lang=='en' else 'Leglo ')+album['letter'],
                     'album_breed':copy['breed'],'album_date':copy['date'],'album_count':copy['count'],
-                    'album_names':album['names'],'album_action':c['album_action'],
+                    'album_names':album['names'] if lang=='en' else album['names'].replace(' & ', ' i '),'album_action':c['album_action'],
                 }
                 albums.append(render(partials['litter-album'],{k:html.escape(v,quote=True) for k,v in album_values.items()}))
             source=source.replace('{{litter_albums}}','\n'.join(albums))

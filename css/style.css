@@ -2186,33 +2186,6 @@ a.health-card[href]:hover { border-color: var(--gold); }
    QoL ENHANCEMENTS
    ================================================================ */
 
-/* ---- BACK TO TOP BUTTON ---- */
-.back-to-top {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  z-index: 998;
-  width: 44px;
-  height: 44px;
-  background: var(--gold);
-  color: var(--navy);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  font-weight: 700;
-  box-shadow: var(--shadow-md);
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
-  pointer-events: none;
-  border: none;
-  cursor: pointer;
-}
-.back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-.back-to-top:hover { background: var(--gold-light); transform: translateY(-2px); }
-
 /* ---- COPY EMAIL BUTTON ---- */
 .copy-email-btn {
   display: inline-flex;

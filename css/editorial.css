@@ -353,11 +353,6 @@ a.facebook-link, a.whatsapp-link, a.viber-link,
 .faq-indicator::after { transform: translate(-50%,-50%) rotate(90deg); }
 .faq-q.open .faq-indicator::after { transform: translate(-50%,-50%) rotate(0deg); opacity: 0; }
 
-/* Arrow-free editorial back-to-top pill */
-.back-to-top { width: auto; height: 40px; padding: 0 1rem; border-radius: 999px; font: 600 .76rem/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; background: rgba(13,27,42,.92); color: var(--gold); border: 1px solid rgba(212,175,55,.45); backdrop-filter: blur(8px); }
-.back-to-top:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-.back-to-top:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
-
 /* Refined news list hover polish */
 .news-list .blog-card { transition: border-color 180ms ease; }
 .news-list .blog-card:hover .blog-card-title { color: var(--gold); }
@@ -393,11 +388,6 @@ section[id], h2[id], div[id] { scroll-margin-top: 88px; }
 .nav-backdrop { position: fixed; inset: 0; background: rgba(5,10,18,.58); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 180ms ease, visibility 180ms ease; z-index: 998; }
 .nav-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
 body.nav-open { overflow: hidden; }
-
-/* Hide floating back-to-top whenever a modal/overlay/consent dialog is visible */
-body:has(.privacy-consent[open]) .back-to-top,
-body:has(.lightbox.active) .back-to-top,
-body.nav-open .back-to-top { opacity: 0; pointer-events: none; }
 
 /* Mobile-first touch & layout ergonomics */
 @media (max-width: 900px) {
@@ -439,8 +429,7 @@ body.nav-open .back-to-top { opacity: 0; pointer-events: none; }
   #lb-next { right: 1rem; }
   .lightbox-caption { padding-inline: 3.5rem; font-size: .82rem; }
 
-  /* Safe-area aware floating back-to-top & comfortable footer tap targets */
-  .back-to-top { bottom: max(1rem, env(safe-area-inset-bottom)); right: 1rem; }
+  /* Comfortable footer tap targets */
   .footer-col li a { display: inline-block; padding-block: .32rem; }
   .footer-bottom a, .privacy-settings-link { display: inline-block; padding-block: .3rem; }
 }

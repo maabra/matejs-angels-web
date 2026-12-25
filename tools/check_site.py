@@ -144,10 +144,14 @@ def main():
             assert len(summary)==len(set(summary)) and set(summary)==set(puppy_colours),('litter colour summary does not match puppy badges',path,summary,puppy_colours)
     for album in json.loads((ROOT/'content/litter-albums.json').read_text('utf-8')):
         letter=album['letter'].lower()
-        for path in [ROOT/'en'/f'litter-{letter}.html',ROOT/'hr'/f'leglo-{letter}.html']:
+        for lang,path in [('en',ROOT/'en'/f'litter-{letter}.html'),('hr',ROOT/'hr'/f'leglo-{letter}.html')]:
             text=path.read_text('utf-8')
-            for puppy in re.split(r',\s*|\s*&\s*',album['names']):
+            localized_names=album['names'] if lang=='en' else album['names'].replace(' & ', ' i ')
+            for puppy in re.split(r',\s*|\s*&\s*|\s+i\s+',localized_names):
                 assert puppy.strip() in text,('litter album puppy name mismatch',path,puppy)
+        hr_index=(ROOT/'hr/legla.html').read_text('utf-8')
+        localized_names=album['names'].replace(' & ', ' i ')
+        assert f'<p class="litter-album-names">{html.escape(localized_names)}</p>' in hr_index,('Croatian litter index names are not localized',letter)
     en_faq_count=len(re.findall(r'class="faq-q"',(ROOT/'en/faq.html').read_text('utf-8')))
     hr_faq_count=len(re.findall(r'class="faq-q"',(ROOT/'hr/faq.html').read_text('utf-8')))
     assert en_faq_count==hr_faq_count,('EN/HR FAQ question count mismatch',en_faq_count,hr_faq_count)
