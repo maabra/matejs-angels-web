@@ -83,9 +83,11 @@ def run(update=False,screenshots_only=False,visual_only=False,mount=''):
             page.mouse.up()
             expect(carousel.locator('[data-slide-to="0"]')).to_have_attribute('aria-current','true')
             assert page.url.rstrip('/')==base.rstrip('/'),('swiping carousel accidentally navigated away',page.url)
-            # 1280px laptop viewport hamburger menu must open and close cleanly.
+            # 1280px desktop viewport must keep nav links interactive (not inert); 960px uses hamburger.
             page.set_viewport_size(dict(width=1280,height=800))
             page.goto(base+'/en/about',wait_until='load')
+            assert page.evaluate('() => !document.getElementById("nav-links").inert'),'desktop nav links must not be inert at 1280px'
+            page.set_viewport_size(dict(width=960,height=800))
             burger=page.locator('#hamburger');expect(burger).to_be_visible()
             burger.click();expect(burger).to_have_attribute('aria-expanded','true');expect(page.locator('#nav-links')).to_have_class(re.compile(r'\bopen\b'))
             page.keyboard.press('Escape');expect(burger).to_have_attribute('aria-expanded','false')

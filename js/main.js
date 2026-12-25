@@ -18,7 +18,7 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
   }
 
   if (hamburger && navLinks) {
-    const compact = window.matchMedia('(max-width: 1350px)');
+    const compact = window.matchMedia('(max-width: 1000px)');
     const links = [...navLinks.querySelectorAll('a')];
     hamburger.type = 'button';
     hamburger.setAttribute('aria-controls', navLinks.id);
@@ -86,7 +86,7 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
     });
     // Do not resurrect an open mobile menu after rotating or resizing the screen.
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1350) closeMenu();
+      if (window.innerWidth > 1000) closeMenu();
     }, { passive: true });
     compact.addEventListener('change', () => closeMenu());
     window.addEventListener('pageshow', () => closeMenu());

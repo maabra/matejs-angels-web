@@ -380,7 +380,7 @@ a.facebook-link, a.whatsapp-link, a.viber-link,
 }
 
 /* Remove mobile nav drawer chevron arrows */
-@media (max-width: 1350px) {
+@media (max-width: 1000px) {
   .nav-links a::after { display: none; }
 }
 
@@ -450,7 +450,7 @@ body.nav-open { overflow: hidden; }
   .footer-bottom a, .privacy-settings-link { display: inline-block; padding-block: .3rem; }
 }
 
-.footer-counter:not(:empty) { display: flex; justify-content: center; align-items: center; text-align: center; width: fit-content; max-width: 100%; margin: 0 auto 2rem; padding: 0; overflow: hidden; border: 2px solid var(--gold); border-radius: 6px; background: rgba(15,29,45,.65); box-shadow: 0 6px 18px rgba(0,0,0,.22); }
+.footer-counter:not(:empty) { display: flex; justify-content: center; align-items: center; text-align: center; width: fit-content; max-width: 100%; margin: 0 auto 2rem; padding: 0; overflow: hidden; border: 1px solid var(--gold); border-radius: 6px; background: rgba(15,29,45,.65); box-shadow: 0 6px 18px rgba(0,0,0,.22); }
 .footer-counter img { display: block; border-radius: 0; }
 .footer-counter-unavailable { margin: 0; padding: .5rem .85rem; font-size: .8rem; color: var(--text-muted); text-align: center; }
 
