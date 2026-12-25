@@ -59,6 +59,10 @@ def main():
         for anchor in re.findall(r'<a\b[^>]*>.*?</a>',source,re.S):
             label=html.unescape(re.sub(r'<[^>]+>',' ',anchor))
             assert not re.search(r'[←→↑↓↗]',label),('decorative arrow in hyperlink',path,anchor)
+        if route['lang']=='en':
+            for crumb in re.findall(r'<nav class="breadcrumb"[^>]*>.*?</nav>',source,re.S):
+                assert 'href="../"' not in crumb,('English breadcrumb points to Croatian root',path)
+        assert not re.search(r'\bhref="/(?:en|hr)/',source),('root-absolute internal href breaks subdirectory mounts',path)
         assert re.search(r'<html\b[^>]*\blang="'+route['lang']+r'"',source),('missing or incorrect document language',path)
         assert re.search(r'<title>[^<]+</title>',source),('missing page title',path)
         assert '\u2014' not in source,('em dash in generated page',path)

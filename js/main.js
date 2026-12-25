@@ -205,6 +205,12 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
   lbImg.addEventListener('load', () => revealImage(loadToken));
   lbImg.addEventListener('error', () => {
     if (!lb.classList.contains('active')) return;
+    const item = items[current];
+    if (item && item.fallbackSrc && lbImg.dataset.fallbackTried !== '1' && lbImg.src !== item.fallbackSrc) {
+      lbImg.dataset.fallbackTried = '1';
+      lbImg.src = item.fallbackSrc;
+      return;
+    }
     lbImg.style.visibility = 'hidden';
     status.textContent = siteLabel('Fotografiju nije moguće učitati. Pokušajte drugu fotografiju ili ponovno otvorite ovu.', 'This photo could not be loaded. Try another photo or reopen this one.');
     lb.removeAttribute('aria-busy');
@@ -233,6 +239,7 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
     lbImg.style.visibility = 'hidden';
     lbImg.style.transform = '';
     lbImg.style.opacity = '';
+    lbImg.dataset.fallbackTried = '0';
     status.textContent = siteLabel('Učitavanje fotografije…', 'Loading photo…');
     lb.setAttribute('aria-busy', 'true');
     lbImg.alt = item.alt || '';
@@ -294,13 +301,31 @@ const siteLabel = (hr, en) => siteIsCroatian ? hr : en;
     }).catch(() => {});
   }
 
-  // Collect all gallery items
+  // Collect all gallery items, preferring the largest responsive WebP variant when available.
+  function bestPhotoSrc(img) {
+    const srcset = img.getAttribute('srcset');
+    if (srcset) {
+      let bestUrl = '';
+      let bestW = 0;
+      srcset.split(',').forEach(part => {
+        const [url, desc] = part.trim().split(/\s+/);
+        const w = desc && desc.endsWith('w') ? parseInt(desc, 10) : 0;
+        if (url && w > bestW) { bestW = w; bestUrl = url; }
+      });
+      if (bestUrl) {
+        try { return new URL(bestUrl, document.baseURI).href; } catch {}
+      }
+    }
+    return img.src;
+  }
+
   document.querySelectorAll('.gallery-item').forEach(el => {
     const img = el.querySelector('img');
     if (!img) return;
     const index = items.length;
     items.push({
-      src: img.src,
+      src: bestPhotoSrc(img),
+      fallbackSrc: img.src,
       alt: img.alt,
       caption: el.dataset.caption || img.alt
     });
