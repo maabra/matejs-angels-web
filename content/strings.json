@@ -31,8 +31,9 @@
       "privacy": "privacy"
     },
     "home_copy": {
+      "eyebrow": "FCI registered kennel · 103/21",
       "title": "Welcome to our home in Premantura",
-      "intro": "We are Sanja and Matej. Our home in Premantura is shared with our Cavaliers and Pomeranians, and visitors are welcome by appointment. Matej’s Angels is our family kennel, registered under FCI 103/21.",
+      "intro": "We are Sanja and Matej. Our home in Premantura is shared with our Cavaliers and Pomeranians, and visitors are welcome by appointment. Matej’s Angels is our family kennel.",
       "dogs_action": "Meet our dogs",
       "litters_action": "Explore the litters",
       "contact_action": "Get in touch",
@@ -84,8 +85,9 @@
       "privacy": "privatnost"
     },
     "home_copy": {
+      "eyebrow": "FCI registrirana uzgajivačnica · 103/21",
       "title": "Dobrodošli u naš dom u Premanturi",
-      "intro": "Mi smo Sanja i Matej. Naš dom u Premanturi dijelimo s kavalirima i pomerancima, a posjetitelji su dobrodošli uz prethodni dogovor. Matej’s Angels naša je obiteljska uzgajivačnica, registrirana pod FCI brojem 103/21.",
+      "intro": "Mi smo Sanja i Matej. Naš dom u Premanturi dijelimo s kavalirima i pomerancima, a posjetitelji su dobrodošli uz prethodni dogovor. Matej’s Angels naša je obiteljska uzgajivačnica.",
       "dogs_action": "Upoznajte naše pse",
       "litters_action": "Istražite legla",
       "contact_action": "Javite nam se",

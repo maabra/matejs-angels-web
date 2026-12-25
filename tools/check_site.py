@@ -46,7 +46,8 @@ def main():
         source=(ROOT/path).read_text('utf-8')
         assert 'sizes="(max-width: 640px) 50vw,' in source,('two-column mobile gallery sizes missing',path)
     styles=(ROOT/'css/style.css').read_text('utf-8')+(ROOT/'css/editorial.css').read_text('utf-8')
-    assert 'bgKennelDrift' not in styles,('continuous kennel pattern animation remains',)
+    assert '@keyframes bgKennelDrift' in styles and 'animation: bgKennelDrift 100s linear infinite' in styles,('kennel background animation missing',)
+    assert re.search(r'@media \(prefers-reduced-motion: reduce\)[^{]*\{[^}]*\.bg-kennel-pattern[^}]*animation:\s*none',styles),('kennel background animation ignores reduced motion',)
     routes=json.loads((ROOT/'content/routes.json').read_text('utf-8'));pages={}
     strings=json.loads((ROOT/'content/strings.json').read_text('utf-8'))
     assert strings['en'].keys()==strings['hr'].keys(),'Missing common translation'

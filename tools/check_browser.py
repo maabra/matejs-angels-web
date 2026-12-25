@@ -69,10 +69,11 @@ def run(update=False,screenshots_only=False,visual_only=False,mount=''):
             page.set_viewport_size(dict(width=1440,height=900))
             page.goto(base+'/',wait_until='load')
             carousel=page.locator('.home-carousel').first
+            expect(carousel.locator('.home-carousel-count')).to_have_count(0)
             carousel.locator('[data-slide-to="1"]').click()
-            expect(carousel.locator('.home-carousel-count')).to_have_text('2 / 3')
+            expect(carousel.locator('[data-slide-to="1"]')).to_have_attribute('aria-current','true')
             carousel.locator('[data-slide-to="2"]').click()
-            expect(carousel.locator('.home-carousel-count')).to_have_text('3 / 3')
+            expect(carousel.locator('[data-slide-to="2"]')).to_have_attribute('aria-current','true')
             stage_box=carousel.locator('.home-carousel-slides').bounding_box()
             assert stage_box
             cy=stage_box['y']+stage_box['height']/2
@@ -80,7 +81,7 @@ def run(update=False,screenshots_only=False,visual_only=False,mount=''):
             page.mouse.down()
             page.mouse.move(stage_box['x']+stage_box['width']*0.25,cy,steps=8)
             page.mouse.up()
-            expect(carousel.locator('.home-carousel-count')).to_have_text('1 / 3')
+            expect(carousel.locator('[data-slide-to="0"]')).to_have_attribute('aria-current','true')
             assert page.url.rstrip('/')==base.rstrip('/'),('swiping carousel accidentally navigated away',page.url)
             # 1280px laptop viewport hamburger menu must open and close cleanly.
             page.set_viewport_size(dict(width=1280,height=800))

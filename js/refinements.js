@@ -68,7 +68,6 @@
   document.querySelectorAll('.home-carousel').forEach((carousel, position) => {
     const slides = [...carousel.querySelectorAll('.home-carousel-slides img')];
     const dots = [...carousel.querySelectorAll('[data-slide-to]')];
-    const count = carousel.querySelector('.home-carousel-count');
     const stage = carousel.querySelector('.home-carousel-slides');
     if (slides.length < 2 || !stage) return;
 
@@ -123,7 +122,6 @@
         if (dotIndex === index) dot.setAttribute('aria-current', 'true');
         else dot.removeAttribute('aria-current');
       });
-      if (count) count.textContent = `${index + 1} / ${slides.length}`;
     };
 
     const clearSlideAnimations = () => {
