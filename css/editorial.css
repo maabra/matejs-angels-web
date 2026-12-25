@@ -429,3 +429,5 @@ body.nav-open .back-to-top { opacity: 0; pointer-events: none; }
   .footer-col li a { display: inline-block; padding-block: .32rem; }
   .footer-bottom a, .privacy-settings-link { display: inline-block; padding-block: .3rem; }
 }
+
+.footer-counter-unavailable { margin: 0; font-size: .8rem; color: var(--text-muted); }

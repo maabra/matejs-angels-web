@@ -925,7 +925,15 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
 
     document.querySelectorAll('.footer-counter').forEach(container => {
       const image = container.querySelector('img');
-      if (consent.analytics && !image) {
+      const unavailable = container.querySelector('.footer-counter-unavailable');
+      if (consent.analytics && !image && !unavailable) {
+        const showUnavailable = () => {
+          if (!consent.analytics) return;
+          const note = document.createElement('p');
+          note.className = 'footer-counter-unavailable';
+          note.textContent = siteLabel('Statistika posjeta trenutačno nije dostupna', 'Visitor statistics are currently unavailable');
+          container.replaceChildren(note);
+        };
         const link = document.createElement('a');
         link.href = 'https://info.flagcounter.com/fMiv';
         link.rel = 'noopener noreferrer';
@@ -934,9 +942,11 @@ document.querySelectorAll('.nav-logo img, .index-logo-wrap img').forEach(img => 
         counter.src = 'https://s01.flagcounter.com/count2/fMiv/bg_FFFFFF/txt_000000/border_FFFFFF/columns_4/maxflags_16/viewers_0/labels_0/pageviews_1/flags_0/percent_0/';
         counter.alt = siteLabel('Brojač posjeta', 'Visitor counter');
         counter.referrerPolicy = 'no-referrer';
+        counter.addEventListener('error', showUnavailable);
         link.appendChild(counter);
         container.replaceChildren(link);
-      } else if (!consent.analytics && image) {
+        if (counter.complete && counter.naturalWidth === 0) showUnavailable();
+      } else if (!consent.analytics && (image || unavailable)) {
         container.replaceChildren();
       }
     });

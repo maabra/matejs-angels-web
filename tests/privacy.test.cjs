@@ -52,7 +52,7 @@ function page(saved, blocked = false) {
   });
   const click = label => { const b = root.querySelectorAll('button').find(n => n.textContent === label); assert.ok(b, label); b.events.click(); };
   const loaded = () => !!counter.querySelector('img');
-  return { root, events, timers, data, click, loaded, frame, map, advance: ms => { now += ms; for (const { fn } of [...timers.values()]) fn(); } };
+  return { root, counter, events, timers, data, click, loaded, frame, map, advance: ms => { now += ms; for (const { fn } of [...timers.values()]) fn(); } };
 }
 
 test('fresh visit and rejection keep third-party services blocked', () => {
@@ -123,4 +123,17 @@ test('returning to a visible tab reconciles withdrawal before expiry', () => {
   p.events.visibilitychange();
   assert.equal(p.loaded(), false);
   assert.equal(p.frame.src, undefined);
+});
+
+test('unavailable visitor counter shows fallback text and clears on withdrawal', () => {
+  const p = page(); p.click('Accept all');
+  const img = p.counter.querySelector('img');
+  assert.ok(img);
+  img.events.error();
+  assert.equal(p.loaded(), false);
+  const note = p.counter.querySelector('.footer-counter-unavailable');
+  assert.ok(note);
+  assert.equal(note.textContent, 'Visitor statistics are currently unavailable');
+  p.click('Cookie and privacy settings'); p.click('Reject optional');
+  assert.equal(p.counter.querySelector('.footer-counter-unavailable'), null);
 });
