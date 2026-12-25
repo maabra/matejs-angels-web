@@ -430,7 +430,8 @@ body.nav-open .back-to-top { opacity: 0; pointer-events: none; }
   .footer-bottom a, .privacy-settings-link { display: inline-block; padding-block: .3rem; }
 }
 
-.footer-counter-unavailable { margin: 0; font-size: .8rem; color: var(--text-muted); }
+.footer-counter:not(:empty) { display: flex; justify-content: center; align-items: center; text-align: center; margin: 0 auto 2rem; }
+.footer-counter-unavailable { margin: 0; font-size: .8rem; color: var(--text-muted); text-align: center; }
 
 /* Clean modern gallery hover state (no dated unicode plus icon) */
 .gallery-overlay-icon { display: none; }
